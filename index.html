@@ -4,311 +4,411 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harry Fang robotics portfolio</title>
-<meta name="claude:search" content="A robotics portfolio for EECS 367 AutoRob Projects 1 to 4: A* navigation on an MBot Omni, an arm simulator with PID control, forward kinematics on an RX200 arm and Jacobian inverse kinematics. Videos of real robots and screen recordings, short code excerpts, test evidence and an investor pitch. Looks like an engineering datasheet: cobalt title strip, white page, dense panels.">
-<meta name="description" content="Four robot systems built from scratch for EECS 367 (AutoRob), running on a real MBot Omni and a Trossen RX200 arm.">
+<meta name="description" content="Four robot systems built from scratch for EECS 367 (AutoRob), running on a real MBot Omni and a real RX200 arm.">
+<meta name="theme-color" content="#04060c">
+<meta property="og:title" content="Harry Fang: robotics portfolio">
+<meta property="og:description" content="Path planning, physics, forward and inverse kinematics, written from scratch and run on real robots.">
+<meta property="og:image" content="https://harryfang30.github.io/autorob-portfolio/media/p1_mbot.jpg">
+<script>document.documentElement.className = 'js';</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231240e0%27/%3E%3Cpath d=%27M8 25h16M12 25v-9l8-6 5 3%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e9edff);--muted:light-dark(#47506e,#a9b2d8);
-  --zone:light-dark(#eef2ff,#10162f);--line:light-dark(#d3daf3,#252e57);--card:light-dark(#ffffff,#0d1226);
-  --cobalt:#1240e0;--accent:light-dark(#1240e0,#86a0ff);--coral:light-dark(#e2492f,#ff7a63);--strip:light-dark(#1240e0,#13277f);
-  --code:light-dark(#0e1430,#060914);--head:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+  --bg:#04060c;--panel:#0a1020;--line:#18213f;--line2:#2b3868;--ink:#f3f6ff;--soft:#c7d0ee;--dim:#8f9cc6;
+  --blue:#4d7cff;--cobalt:#1240e0;--cyan:#5ee6ff;--coral:#ff6a55;
+  --head:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --pad:max(5vw,18px);--edge:max(var(--pad),calc((100vw - 1240px) / 2));--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none !important}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
-img,video{max-width:100%;display:block}
-a{color:var(--accent);text-underline-offset:3px}
-h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.08;margin:0;letter-spacing:-0.01em}
-h1{font-size:clamp(32px,4.4vw,52px)}
-h2{font-size:clamp(27px,3.1vw,40px);max-width:24ch}
-h3{font-size:19px;line-height:1.25;margin-bottom:8px}
-p{margin:0 0 12px}
-ul{margin:0;padding-left:20px}li{margin:0 0 8px}
-code{font:14.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.zone{background:var(--zone)}
-/* top strip */
-.strip{position:sticky;top:0;z-index:5;background:var(--strip);color:#fff;padding-block:0}
-.strip .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
-.strip b{font-family:var(--head);font-size:19px;font-weight:600;white-space:nowrap}
-.strip nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-.strip nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;padding:12px 10px;border-radius:6px;white-space:nowrap}
-.strip nav a:hover,.strip nav a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+html{scroll-padding-top:76px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(120,150,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.055) 1px,transparent 1px);
+  background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 85%)}
+img,video,canvas{max-width:100%;display:block}
+a{color:var(--cyan);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+code{font:.88em/1.5 var(--mono);font-variant-ligatures:none;color:var(--soft);overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,calc(100% - 2 * var(--pad)));margin-inline:auto}
+.mono{font:500 12.5px/1.45 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mono b{color:var(--cyan);font-weight:500}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:20px;height:60px;padding-inline:var(--edge);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(4,6,12,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.brand{font-family:var(--head);font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+.nav nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border-radius:8px;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap;transition:color .2s,background .2s}
+.nav nav a i{font:500 11px var(--mono);font-style:normal;color:var(--dim)}
+.nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.nav nav a[aria-current]{color:var(--ink)}
+.nav nav a[aria-current] i{color:var(--cyan)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));transform-origin:0 50%;transform:scaleX(0)}
+
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero .lede{font-size:18px;color:var(--muted);max-width:58ch;margin:0}
-.reel{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,9fr);gap:10px;margin-top:28px;height:clamp(230px,34vw,470px)}
-.reel figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#000;height:100%}
-.reel video{width:100%;height:100%;object-fit:cover}
-.reel figcaption{position:absolute;left:10px;bottom:10px;right:10px;color:#fff;font-size:13px;line-height:1.35;background:rgba(6,10,28,.72);padding:6px 9px;border-radius:6px;width:fit-content;max-width:calc(100% - 20px)}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
-.figs div{padding:14px 16px 0 0}
-.figs strong{display:block;font-family:var(--head);font-size:clamp(26px,3vw,36px);line-height:1;color:var(--accent)}
-.figs span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.35}
-.req{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
-.req span{flex-basis:100%}
-.req a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--accent);text-decoration:none;font-weight:600}
-.req a:hover,.req a:focus-visible{background:var(--accent);color:var(--bg);outline:none}
-/* section heads */
-.kicker{font-size:15px;color:var(--muted);margin-bottom:10px}
-.kicker b{color:var(--accent);font-weight:600}
-.intro{max-width:70ch;color:var(--muted);font-size:18px;margin-top:14px}
-/* media grids */
-.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:30px;align-items:start}
-.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:30px;align-items:start}
+.hero{position:relative;display:grid;grid-template-columns:calc(var(--edge) + 540px) minmax(0,1fr);min-height:max(100svh,600px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46% 60% at 16% 42%,rgba(77,124,255,.24),transparent 70%)}
+.hero-copy{align-self:center;padding:84px 28px 36px var(--edge)}
+h1{font-size:clamp(44px,min(7.1vw,10.6vh),104px);line-height:.94;letter-spacing:-.035em;margin-top:16px}
+h1 .ln{display:block}
+h1 .ln>span{display:inline-block;animation:rise 1s var(--ease) both}
+h1 .ln:nth-child(2)>span{animation-delay:.08s}
+h1 .ln:nth-child(3)>span{animation-delay:.18s}
+h1 .ln:nth-child(4)>span{animation-delay:.26s}
+h1 .hl{color:var(--cyan);text-shadow:0 0 46px rgba(94,230,255,.38)}
+@keyframes rise{from{opacity:0;transform:translateY(46%);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.lede{margin-top:22px;max-width:30em;font-size:clamp(16.5px,1.3vw,19px);color:var(--soft);animation:fade 1s .45s both}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;animation:fade 1s .6s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#04060c;background:var(--ink);border:1px solid var(--ink);transition:transform .2s var(--ease),box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px -10px rgba(94,230,255,.75)}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--ink);border-color:rgba(255,255,255,.3)}
+.btn svg{width:11px;height:12px;flex:none}
+.stats{list-style:none;margin:30px 0 0;padding:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;border-top:1px solid rgba(255,255,255,.16);animation:fade 1s .75s both}
+.stats b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(34px,3.4vw,50px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats b small{font-size:.55em;color:var(--dim);font-weight:500}
+.stats li>span{display:block;margin-top:9px;font:500 10.5px/1.45 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
+.panes{position:relative;display:flex;margin-left:-12px}
+.pane{position:relative;flex:1.5 1 0;margin:0;overflow:hidden;background:#000;clip-path:polygon(72px 0,100% 0,calc(100% - 72px) 100%,0 100%);transition:flex-grow .7s var(--ease)}
+.pane+.pane{flex-grow:1;margin-left:-64px;clip-path:polygon(72px 0,100% 0,100% 100%,0 100%)}
+@media (hover:hover){.panes:hover .pane{flex-grow:1}.panes .pane:hover{flex-grow:1.9}}
+.pane video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pane::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,12,.62),rgba(4,6,12,0) 24%,rgba(4,6,12,0) 62%,rgba(4,6,12,.82))}
+.hud{position:absolute;z-index:1;left:92px;top:78px;display:flex;align-items:center;gap:8px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd0c8}
+.hud::before,.tag.real::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,85,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,106,85,0)}}
+.pane figcaption{position:absolute;z-index:1;left:26px;bottom:22px;right:86px}
+.pane figcaption b{display:block;font-family:var(--head);font-weight:700;font-size:clamp(54px,6vw,92px);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
+.pane figcaption span{display:block;margin-top:12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.hudbtn{position:absolute;z-index:2;right:18px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(4,6,12,.55);color:var(--ink);cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hudbtn svg{width:12px;height:12px}
+.hudbtn .i-play,.hudbtn[aria-pressed=true] .i-pause{display:none}
+.hudbtn[aria-pressed=true] .i-play{display:block}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(10,16,32,.7);padding:15px 0}
+.track{display:flex;width:max-content;animation:slide 60s linear infinite}
+.track span{display:inline-flex;align-items:center;gap:40px;padding-left:40px;font:500 12.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.track span::after{content:"";width:6px;height:6px;background:var(--blue);transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.still .track,.still .wires i,.still .hub{animation-play-state:paused}
+
+/* scenes */
+.scene{position:relative;padding-block:clamp(76px,10vw,150px)}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(52% 42% at 8% 4%,rgba(77,124,255,.15),transparent 70%)}
+.scene:nth-of-type(even)::before{background:radial-gradient(52% 42% at 92% 4%,rgba(94,230,255,.1),transparent 70%)}
+.scene-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3.2vw,48px);align-items:end;margin-bottom:clamp(28px,3.8vw,52px)}
+.idx{font-family:var(--head);font-weight:700;font-size:clamp(92px,15vw,216px);line-height:.76;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(120,150,255,.5);user-select:none}
+h2{font-size:clamp(34px,5.2vw,74px);line-height:1;letter-spacing:-.03em;max-width:15em;margin-top:14px}
+.deck{margin-top:18px;max-width:34em;font-size:clamp(17px,1.5vw,21px);color:var(--soft)}
+.media{display:grid;gap:22px;align-items:start}
+.m-75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.m-p3{grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,6fr)}
+.m-p3>:last-child{align-self:center}
+.col{display:grid;gap:22px}
 figure{margin:0}
-figure video,figure img{width:100%;border-radius:10px;background:#000;border:1px solid var(--line)}
-figure img.light{background:#fff}
-figcaption{font-size:14.5px;color:var(--muted);margin-top:9px;line-height:1.45}
+.fx{position:relative}
+.fx::before{content:"";position:absolute;inset:-9px;pointer-events:none;opacity:.5;transition:inset .35s var(--ease),opacity .35s;
+  background:linear-gradient(var(--cyan),var(--cyan)) left top/22px 2px no-repeat,linear-gradient(var(--cyan),var(--cyan)) left top/2px 22px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) right top/22px 2px no-repeat,linear-gradient(var(--cyan),var(--cyan)) right top/2px 22px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) left bottom/22px 2px no-repeat,linear-gradient(var(--cyan),var(--cyan)) left bottom/2px 22px no-repeat,
+    linear-gradient(var(--cyan),var(--cyan)) right bottom/22px 2px no-repeat,linear-gradient(var(--cyan),var(--cyan)) right bottom/2px 22px no-repeat}
+.fx:hover::before{inset:-5px;opacity:1}
+.frame{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 34px 90px -36px rgba(60,100,255,.7)}
+.frame video,.frame img{width:100%;height:auto}
+.frame.tall{aspect-ratio:9/16;background:#0d1017}
+.frame.tall video{height:100%;object-fit:contain}
+.frame .tag{position:absolute;left:12px;top:12px;z-index:2;margin:0;background:rgba(4,6,12,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tag{display:inline-flex;align-items:center;gap:7px;font:500 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:7px 9px;border-radius:6px;border:1px solid}
+.tag.real{color:#ffd0c8;border-color:rgba(255,106,85,.6)}
+.tag.sim{color:var(--cyan);border-color:rgba(94,230,255,.45)}
+.tag.live{color:#04060c;background:var(--cyan);border-color:var(--cyan)}
+figcaption{margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--dim)}
 figcaption b{color:var(--ink);font-weight:600}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px;background:var(--accent);color:var(--bg)}
-.tag.sim{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-.stackfig{display:grid;gap:14px}
-/* text columns */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:34px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.zone .panel{background:var(--card)}
-.story p{font-size:16.5px}
-/* bars */
-.bars{display:grid;gap:10px;margin:14px 0 6px}
-.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(0,6.6em);gap:10px;align-items:center;font-size:14.5px}
-.bar i{display:block;height:14px;border-radius:3px;background:var(--accent);min-width:2px}
-.bar i.bad{background:var(--coral)}
-.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
-/* code */
-details.code{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-details.code summary{cursor:pointer;padding:12px 16px;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
-details.code summary span{font-weight:400;color:var(--muted)}
-.codebar{display:flex;justify-content:flex-end;padding:0 12px 8px}
-.codebar button{font:600 13px "Inter",system-ui,sans-serif;min-height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer}
-.codebar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-pre{margin:0;overflow-x:auto;background:var(--code);color:#dfe6ff;padding:16px 18px;border-radius:0 0 10px 10px;font:13.5px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-pre code{font:inherit;overflow-wrap:normal}
-/* stack diagram */
-.stack{margin-top:30px;display:grid;gap:12px}
-.layer{border-radius:12px;padding:14px 16px}
-.layer h3{font-size:16px;margin-bottom:10px}
-.clients{border:1.5px dashed var(--line)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:14px;line-height:1.3;padding:6px 10px;border-radius:7px;background:var(--zone);border:1px solid var(--line)}
-.chip.hw{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.proj{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:14px}
-.proj h3{font-size:17px;margin-bottom:4px}
-.proj p{font-size:13.5px;color:var(--muted);margin-bottom:8px}
-.proj ul{list-style:none;padding:0;font:13px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.proj li{margin:0 0 5px;overflow-wrap:anywhere}
-.mw{background:var(--strip);color:#fff}
-.mw h3{color:#fff}
-.mw p{margin:0;font-size:15px;color:#dfe6ff}
-/* chart */
-.chart{position:relative;margin-top:6px}
-.chart svg{width:100%;height:320px;display:block;overflow:visible}
-.chart text{font:12.5px "Inter",system-ui,sans-serif;fill:var(--muted)}
-.legend{list-style:none;padding:0;margin:6px 0 4px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
-.legend li{margin:0;display:inline-flex;align-items:center;gap:7px}
-.legend svg{width:28px;height:10px;flex:none;overflow:visible}
-/* evidence */
-.ev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px}
-.big{font-family:var(--head);font-size:clamp(44px,6vw,72px);line-height:1;color:var(--accent);margin:4px 0 10px}
-.scores{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin:4px 0 12px}
-.scores .big{font-size:clamp(40px,4.4vw,58px);margin:0}
-.big small{display:block;margin-top:8px;font-size:.4em;color:var(--muted);font-family:"Inter",system-ui,sans-serif;font-weight:500}
+
+/* metric tiles */
+.metrics{list-style:none;margin:clamp(26px,3.4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(94,230,255,.16),transparent 65%)}
+.glow:hover::before{opacity:1}
+.metric{padding:24px 24px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(77,124,255,.1),rgba(77,124,255,0) 62%),var(--panel)}
+.num{display:block;font-family:var(--head);font-weight:600;font-size:clamp(42px,5.2vw,72px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-size:.44em;color:var(--dim);font-weight:500;letter-spacing:0;margin-left:.12em}
+.num i{font-style:normal;color:var(--dim);font-size:.6em;margin:0 .14em;vertical-align:.12em}
+.num sup{font-size:.5em;line-height:0;vertical-align:.72em;margin-left:.03em}
+.num em{font-style:normal;color:var(--cyan);text-shadow:0 0 30px rgba(94,230,255,.45)}
+.metric p{margin-top:12px;font-size:15.5px;line-height:1.5;color:var(--dim)}
+.metric p b{color:var(--soft);font-weight:500}
+
+/* small visuals */
+.viz{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px}
+.viz h3{font:500 12px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+.viz p{margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--dim)}
+.bars{display:grid;gap:13px}
+.bar{display:grid;grid-template-columns:minmax(0,5.4em) minmax(0,1fr) minmax(0,4.6em);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;min-width:4px;width:var(--w);background:var(--cyan);box-shadow:0 0 18px rgba(94,230,255,.55)}
+.bar i.bad{background:var(--coral);box-shadow:0 0 18px rgba(255,106,85,.55)}
+.bar em{font:500 13px var(--mono);font-style:normal;text-align:right;color:var(--soft)}
+.energy{width:100%;height:auto;border-radius:8px;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.legend{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--soft)}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.legend svg{width:26px;height:10px;flex:none;overflow:visible}
+.chart svg{width:100%;height:290px;display:block;overflow:visible}
+.chart text{font:11.5px var(--mono);fill:var(--dim)}
+
+/* live IK */
+.lab{margin-bottom:22px}
+.lab .frame{background:radial-gradient(70% 110% at 50% 100%,rgba(77,124,255,.26),transparent 62%),linear-gradient(rgba(120,150,255,.07) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(120,150,255,.07) 1px,transparent 1px) 0 0/34px 100%,var(--panel)}
+#ik-canvas{width:100%;height:clamp(300px,36vw,450px);touch-action:pan-y;cursor:crosshair}
+.lab-hud{position:absolute;right:14px;top:14px;z-index:2;text-align:right;font:500 11.5px/1.7 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);pointer-events:none}
+.lab-hud b{display:block;font-weight:500;color:var(--cyan)}
+
+/* details */
+details.more{margin-top:26px}
+details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;font:500 12px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";font-size:17px;line-height:1;color:var(--cyan);width:11px;text-align:center}
+details.more[open]>summary::before{content:"\2212"}
+details.more>summary:hover{border-color:var(--cyan);background:rgba(94,230,255,.07)}
+.more-body{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(18px,2.4vw,28px);border:1px solid var(--line);border-radius:16px;background:rgba(10,16,32,.72)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:15px;align-content:start}
+.pts li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.pts li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--blue);transform:rotate(45deg)}
+.pts b{color:var(--ink);font-weight:600}
+.code{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#070b16;align-self:start}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font:500 11.5px var(--mono);color:var(--dim)}
+.codebar button{font:500 11.5px var(--mono);min-height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--line2);background:transparent;color:var(--soft);cursor:pointer}
+.codebar button:hover{border-color:var(--cyan);color:var(--ink)}
+pre{margin:0;overflow-x:auto;padding:14px 16px;font:12.5px/1.6 var(--mono);font-variant-ligatures:none;color:#d5defc}
+pre code{font:inherit;color:inherit;overflow-wrap:normal}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}
-td.n{font-variant-numeric:tabular-nums;text-align:right;padding-right:0}
-.scroll{overflow-x:auto}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+th{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+td.n,th.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+
+/* stack */
+.nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nodes li{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:17px 18px 16px;font-family:var(--head);font-size:clamp(17px,1.5vw,20px);font-weight:500;line-height:1.2}
+.nodes b{display:block;font:500 11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:9px}
+.nodes .hw b{color:#ffb9ae}
+.nodes small{display:block;font:400 13.5px "Inter",system-ui,sans-serif;color:var(--dim);margin-top:5px}
+.wires{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:46px}
+.wires i{justify-self:center;width:2px;height:100%;opacity:.85;background:repeating-linear-gradient(180deg,var(--cyan) 0 7px,transparent 7px 16px);animation:flow .9s linear infinite}
+.wires.up i{animation-direction:reverse}
+@keyframes flow{to{background-position:0 16px}}
+.hub{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:22px 26px;border-radius:16px;background:linear-gradient(90deg,var(--cobalt),#3a67ff 50%,var(--cobalt)) 0 0/200% 100%;animation:sheen 7s linear infinite;box-shadow:0 0 70px -12px rgba(77,124,255,.95)}
+.hub b{font-family:var(--head);font-size:clamp(22px,2.4vw,30px);font-weight:600}
+.hub span{font-size:15px;color:#e2e9ff}
+@keyframes sheen{to{background-position:-200% 0}}
+
+/* proof */
+.proofgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ptile{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(22px,2.4vw,30px)}
+.ptile.hot{border-color:rgba(94,230,255,.5);background:linear-gradient(155deg,rgba(77,124,255,.3),rgba(94,230,255,.06) 58%),var(--panel);box-shadow:0 40px 110px -46px rgba(77,124,255,.95)}
+.ptile .num{font-size:clamp(56px,7.2vw,108px)}
+.ptile.hot .num{color:var(--cyan);text-shadow:0 0 50px rgba(94,230,255,.4)}
+.ptile h3{font-size:clamp(19px,1.7vw,23px);line-height:1.2;margin:16px 0 10px}
+.ptile p{font-size:15.5px;line-height:1.55;color:var(--dim)}
+
 /* pitch */
-.pitch{background:var(--strip);color:#fff}
-.pitch .kicker,.pitch .intro{color:#d4dcff}
-.pitch .kicker b{color:#fff}
-.pitch h2{color:#fff;max-width:28ch}
-.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-.pcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:20px}
-.pcard h3{color:#fff;font-size:21px}
-.pcard p,.pcard li{color:#e8ecff;font-size:16px}
-.pvid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;margin-top:26px;align-items:center}
-.pvid video{width:100%;border-radius:10px;background:#000}
-.pitch a{color:#fff}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#fff;color:var(--cobalt);font-weight:600;text-decoration:none}
-.pitch a.btn{color:var(--cobalt)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-footer{font-size:14.5px;color:var(--muted)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
-@media (max-width:1000px){
-  .hero,.grid2,.grid2.even,.cols,.pvid{grid-template-columns:minmax(0,1fr)}
-  .grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .grid3>.panel{grid-column:1/-1}
-  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ev,.pcards{grid-template-columns:minmax(0,1fr)}
-  footer .wrap{grid-template-columns:minmax(0,1fr)}
+.pitch::before{background:linear-gradient(180deg,transparent,rgba(18,64,224,.3) 28%,rgba(18,64,224,.3) 72%,transparent) !important}
+.pitchgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:22px;align-items:start}
+.pcards{display:grid;gap:12px}
+.pcard{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.05)}
+.pcard h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:9px}
+.pcard p{font-size:15.5px;line-height:1.5;color:#dbe3fb}
+.pitchnote{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px;font-size:14px;color:var(--dim)}
+
+footer{border-top:1px solid var(--line);padding:38px 0 46px;font-size:14px;line-height:1.6;color:var(--dim)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:26px}
+footer b{color:var(--ink)}
+footer p+p{margin-top:8px}
+
+/* reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .reveal .bar i{width:4px}
+.js .reveal.in .bar i{width:var(--w);transition:width 1.2s var(--ease) .3s}
+
+@media (min-width:861px) and (max-height:800px){
+  .hero-copy{padding-top:72px;padding-bottom:28px}
+  h1{font-size:clamp(44px,min(7.1vw,10vh),104px)}
+  .lede{margin-top:16px}.cta{margin-top:18px}
+  .stats{margin-top:22px;padding-top:16px}
 }
-@media (max-width:600px){
+@media (min-width:861px) and (max-height:680px){
+  h1{font-size:clamp(40px,min(7.1vw,9.4vh),104px)}
+  .lede{font-size:16px}
+  .stats b{font-size:30px}
+}
+@media (max-width:1100px){
+  .hero{grid-template-columns:calc(var(--edge) + 470px) minmax(0,1fr)}
+  .m-p3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .m-p3>:last-child{grid-column:1/-1}
+  .proofgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ptile.hot{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .hero{display:flex;flex-direction:column;min-height:0;padding-top:84px}
+  .hero-copy{display:contents}
+  .hero-copy>*{margin-inline:var(--pad)}
+  .hero-copy>.mono{order:1}
+  h1{order:2;font-size:clamp(46px,13.5vw,84px)}
+  .panes{order:3;margin:26px 0 0;height:min(78vw,560px)}
+  .lede{order:4}.cta{order:5}.stats{order:6;margin-bottom:34px}
+  .pane{clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
+  .pane+.pane{margin-left:-28px;clip-path:polygon(34px 0,100% 0,100% 100%,0 100%)}
+  .hud{left:14px;top:14px;font-size:10px}
+  .pane+.pane .hud{left:42px}
+  .pane figcaption{left:14px;bottom:14px;right:60px}
+  .pane+.pane figcaption{left:18px}
+  .pane figcaption span{font-size:10.5px;margin-top:8px}
+  .hudbtn{right:10px;bottom:10px}
+  .m-75,.more-body,.pitchgrid,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .metrics{grid-template-columns:minmax(0,1fr)}
+  .scene-head{grid-template-columns:minmax(0,1fr);gap:8px}
+  .idx{font-size:92px}
+  .nodes,.wires{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wires i:nth-child(n+3){display:none}
+  .nav nav a i{display:none}
+  .nav{background:rgba(4,6,12,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+}
+@media (max-width:560px){
   body{font-size:16px}
-  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .projects{grid-template-columns:minmax(0,1fr)}
-  .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,5.6em)}
-  .strip nav{margin-left:0;width:100%}
-  html{scroll-padding-top:104px}
-  .strip .wrap{min-height:44px;gap:0 16px}
-  .strip b{padding-top:8px}
-  .strip nav a{padding:10px 8px}
-  .herowrap{display:flex;flex-direction:column}
-  .herowrap .hero{display:contents}
-  .herowrap .hero>div:first-child{order:1}
-  .herowrap .reel{order:2}
-  .herowrap .hero>div:last-child{order:3;margin-top:22px}
-  .herowrap .figs{order:4}
-  .reel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto;margin-top:22px}
-  .reel figure{height:auto;aspect-ratio:3/4}
-  .reel figcaption{font-size:12px;left:6px;bottom:6px;max-width:calc(100% - 12px)}
+  .proofgrid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+  .bar{grid-template-columns:minmax(0,4.8em) minmax(0,1fr) minmax(0,4.4em);font-size:14px}
   table{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h1 .ln>span,.lede,.cta,.stats{animation:none}
+  .track,.wires i,.hub,.hud::before,.tag.real::before{animation:none}
+  .js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .js .reveal .bar i{width:var(--w);transition:none}
+  .pane{transition:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#p1">Skip to the projects</a>
 
-<header class="band strip">
-  <div class="wrap">
-    <b>Harry Fang</b>
-    <nav class="scroll" aria-label="Sections">
-      <a href="#stack">Stack</a>
-      <a href="#p1">A* + MBot</a>
-      <a href="#p2">Pendularm</a>
-      <a href="#p3">FK + RX200</a>
-      <a href="#p4">IK</a>
-      <a href="#evidence">Proof</a>
-      <a href="#pitch">Pitch</a>
-    </nav>
-  </div>
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Harry Fang</a>
+  <nav aria-label="Sections">
+    <a href="#p1"><i>01</i>A* + MBot</a>
+    <a href="#p2"><i>02</i>Physics</a>
+    <a href="#p3"><i>03</i>FK + RX200</a>
+    <a href="#p4"><i>04</i>IK</a>
+    <a href="#stack">Stack</a>
+    <a href="#evidence">Proof</a>
+    <a href="#pitch">Pitch</a>
+  </nav>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
 
 <main>
-<section class="band">
-  <div class="wrap herowrap">
-    <div class="hero">
-      <div>
-        <p class="kicker">Portfolio · EECS 367 / ROB 511 (AutoRob), Projects 1–4</p>
-        <h1>Four robot systems I wrote from scratch, running on a real MBot&nbsp;Omni and RX200&nbsp;arm</h1>
-      </div>
-      <div>
-        <p class="lede">A publish/subscribe middleware, an A* planner, an arm simulator with PID control, and forward and inverse kinematics for real robot descriptions. Rust and standard-library Python, no ROS, and no kinematics or linear-algebra library: every transform, Jacobian and solver step is my own code. Then I put it on hardware.</p>
-        <div class="req">
-          <span>Required videos:</span>
-          <a href="#p1-video">Project 1 on the MBot Omni</a>
-          <a href="#p3-video">Project 3 on the RX200</a>
-        </div>
-      </div>
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="mono">EECS 367 AutoRob · Portfolio · Projects 1–4</p>
+    <h1><span class="ln"><span>I wrote</span></span><span class="ln"><span>the math.</span></span><span class="ln"><span class="hl">The robots</span></span><span class="ln"><span class="hl">moved.</span></span></h1>
+    <p class="lede">Path planning, physics, forward and inverse kinematics, written from scratch in Rust and Python. Two of them drive real robots: an MBot Omni and an RX200 arm.</p>
+    <div class="cta">
+      <a class="btn" href="#p1-video"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg>MBot Omni video</a>
+      <a class="btn ghost" href="#p3-video"><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg>RX200 arm video</a>
     </div>
-    <div class="reel">
-      <figure>
-        <video class="loop" autoplay muted loop playsinline preload="auto" poster="media/hero_mbot.jpg" aria-label="MBot Omni driving a planned path through the arena">
-          <source src="media/hero_mbot.mp4" type="video/mp4">
-        </video>
-        <figcaption>MBot Omni driving my A* path · Project 1</figcaption>
-      </figure>
-      <figure>
-        <video class="loop" autoplay muted loop playsinline preload="auto" poster="media/hero_arm.jpg" aria-label="RX200 arm waving">
-          <source src="media/hero_arm.mp4" type="video/mp4">
-        </video>
-        <figcaption>RX200 running my choreography · Project 3</figcaption>
-      </figure>
-    </div>
-    <div class="figs">
-      <div><strong>2</strong><span>real robots driven by this code</span></div>
-      <div><strong>0</strong><span>robotics or math libraries used</span></div>
-      <div><strong>1</strong><span>middleware of mine under all 4 projects</span></div>
-      <div><strong>13/13</strong><span>bugs planted in my code, located in two no-AI challenges</span></div>
-    </div>
+    <ul class="stats">
+      <li><b data-count="4">4</b><span>robot systems, from scratch</span></li>
+      <li><b data-count="2">2</b><span>real robots driven by my code</span></li>
+      <li><b data-count="0">0</b><span>robotics libraries</span></li>
+      <li><b><span data-count="13">13</span><small>/13</small></b><span>planted bugs found, no AI</span></li>
+    </ul>
+  </div>
+  <div class="panes">
+    <figure class="pane">
+      <video class="bg" autoplay muted loop playsinline preload="auto" poster="media/hero_mbot.jpg" aria-label="An MBot Omni robot drives a planned path between the walls of an arena">
+        <source src="media/hero_mbot.mp4" type="video/mp4">
+      </video>
+      <span class="hud">Real robot</span>
+      <figcaption><b aria-hidden="true">01</b><span>MBot Omni · A* navigation</span></figcaption>
+    </figure>
+    <figure class="pane">
+      <video class="bg" autoplay muted loop playsinline preload="auto" poster="media/hero_arm.jpg" aria-label="An RX200 robot arm raises and waves on a lab bench">
+        <source src="media/hero_arm.mp4" type="video/mp4">
+      </video>
+      <span class="hud">Real robot</span>
+      <figcaption><b aria-hidden="true">03</b><span>RX200 arm · kinematics</span></figcaption>
+      <button type="button" class="hudbtn" id="motion" aria-pressed="false" aria-label="Pause background videos">
+        <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h3v12H1zM8 0h3v12H8z" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg>
+      </button>
+    </figure>
   </div>
 </section>
 
-<section class="band zone" id="stack">
-  <div class="wrap">
-    <p class="kicker"><b>The stack</b> · how the four projects fit together</p>
-    <h2>One middleware of mine carries every project, the grader and the hardware</h2>
-    <p class="intro">Every runtime speaks the same newline-delimited JSON protocol on <code>127.0.0.1:9095</code>. I wrote the pub/sub hub and the rosbridge-style gateway once in Rust for Project 1, re-implemented it in Python for Project 2, and reused it through Project 4, growing it as the robots got bigger (a real URDF travels as one JSON line approaching 1&nbsp;MiB, so every hop now carries lines up to 4&nbsp;MiB). The autograder, my viewers and the hardware bridges are all ordinary clients of it.</p>
-    <div class="stack">
-      <div class="layer clients">
-        <h3>Clients</h3>
-        <div class="chips">
-          <span class="chip">Autograder (black-box, TCP/JSON)</span>
-          <span class="chip">My A* control page</span>
-          <span class="chip">My Pendularm viewer</span>
-          <span class="chip">My 3D FK viewer (three.js)</span>
-          <span class="chip">My RX200 USB control page</span>
-          <span class="chip hw">MBot Omni · MBot Bridge WebSocket</span>
-          <span class="chip hw">RX200 · USB, DYNAMIXEL Protocol 2.0</span>
-        </div>
-      </div>
-      <div class="projects">
-        <div class="proj"><h3>P1 · A* search</h3><p>Rust, std only</p><ul><li>/heapify  /heap_sort</li><li>/map → /plan_path → /path</li><li>MBot client: inflate, smooth, drive, stop</li></ul></div>
-        <div class="proj"><h3>P2 · Pendularm</h3><p>Python, std only</p><ul><li>arm_sim: dynamics + integrator + PID</li><li>/joint_states at 60 Hz</li><li>/ik/solve  /ik_action  /ik_trial</li></ul></div>
-        <div class="proj"><h3>P3 · Forward kinematics</h3><p>Python, std only</p><ul><li>param_server</li><li>robot_state_publisher → /tf</li><li>world_state_publisher → /xform_world</li><li>joint servo + FSM choreography</li></ul></div>
-        <div class="proj"><h3>P4 · Inverse kinematics</h3><p>Python, std only</p><ul><li>/ik/robot_jacobian</li><li>/ik/solve_robot_step</li><li>/ik/solve_robot</li></ul></div>
-      </div>
-      <div class="layer mw">
-        <h3>My middleware</h3>
-        <p>In-process pub/sub hub with topics, services and service clients · rosbridge-style gateway: one reader and one writer thread per client, service calls forwarded and correlated by id, lines up to 4 MiB · Rust in Project 1, Python in Projects 2–4</p>
-      </div>
-    </div>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>A* search</span><span>Binary heap</span><span>Distance transform</span><span>Pub/sub middleware</span><span>Lagrangian dynamics</span><span>Runge-Kutta 4</span><span>PID control</span><span>Quaternions</span><span>URDF</span><span>Forward kinematics</span><span>Jacobians</span><span>Damped least squares</span>
+    <span>A* search</span><span>Binary heap</span><span>Distance transform</span><span>Pub/sub middleware</span><span>Lagrangian dynamics</span><span>Runge-Kutta 4</span><span>PID control</span><span>Quaternions</span><span>URDF</span><span>Forward kinematics</span><span>Jacobians</span><span>Damped least squares</span>
   </div>
-</section>
+</div>
 
-<section class="band" id="p1">
+<!-- ============ 01 ============ -->
+<section class="scene" id="p1">
   <div class="wrap">
-    <p class="kicker"><b>Project 1</b> · A* search · Rust</p>
-    <h2>A* that drives a real MBot Omni through the arena, and stays off the walls</h2>
-    <p class="intro">The graded part is a black-box runtime: a binary min-heap written from scratch behind <code>/heapify</code> and <code>/heap_sort</code>, and an A* planner behind <code>/plan_path</code> that calls <code>/heap_sort</code> through the hub to choose every expansion. I then connected it to a real robot, which is where most of the engineering turned out to be.</p>
-    <div class="grid2">
+    <header class="scene-head reveal">
+      <span class="idx" aria-hidden="true">01</span>
+      <div>
+        <p class="mono"><b>Project 1</b> · A* navigation · Rust</p>
+        <h2>A planner that drives a real robot.</h2>
+        <p class="deck">My A* search and binary heap plan a path through the robot's own map. Then a real MBot Omni drives it.</p>
+      </div>
+    </header>
+    <div class="media m-75 reveal">
       <figure id="p1-video">
-        <video controls playsinline preload="metadata" poster="media/p1_mbot.jpg">
-          <source src="media/p1_mbot.mp4" type="video/mp4">
-        </video>
-        <figcaption><span class="tag">Real robot</span><b>Project 1 navigation on the MBot Omni.</b> Unedited, real time (16&nbsp;s). It opens on my control page (the robot's SLAM map and the planned path) as I press Go; then the MBot Omni drives the path through the course arena.</figcaption>
+        <div class="fx"><div class="frame">
+          <span class="tag real">Real robot</span>
+          <video data-auto muted loop controls playsinline preload="metadata" poster="media/p1_mbot.jpg">
+            <source src="media/p1_mbot.mp4" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption><b>Project 1 on the MBot Omni.</b> Uncut, real time. I press Go on my control page, then the robot drives the planned path through the arena.</figcaption>
       </figure>
-      <div class="stackfig">
-        <figure>
-          <video controls playsinline preload="metadata" poster="media/p1_planner.jpg">
+      <figure>
+        <div class="fx"><div class="frame">
+          <span class="tag sim">Simulator</span>
+          <video data-auto muted loop controls playsinline preload="metadata" poster="media/p1_planner.jpg">
             <source src="media/p1_planner.mp4" type="video/mp4">
           </video>
-          <figcaption><span class="tag sim">Simulator</span>My control page, recorded against my simulator of the MBot's motion controller: click a goal, preview the A* path, press Go. (The page's labels are in Chinese; I built it for my own use first.)</figcaption>
-        </figure>
-      </div>
+        </div></div>
+        <figcaption>My control page: click a goal, preview the path, press Go.</figcaption>
+      </figure>
     </div>
-    <div class="cols">
-      <div>
-        <h3>What I built</h3>
-        <ul>
-          <li><b>Runtime.</b> A ROS-like pub/sub system and TCP/JSON gateway, standard library only, so <code>cargo build --offline</code> always works. A slow client only stalls itself; a service provider that disconnects or goes silent for 10&nbsp;s yields an error instead of a hang.</li>
-          <li><b>A* with a service in the loop.</b> The frontier is bucketed by <code>f = g + h</code>; before each expansion the planner asks <code>/heap_sort</code> for the smallest priority and tie-breaks inside the bucket with its own min-heap (smallest h, then cell index). If the service misbehaves it falls back to its local heap sort.</li>
-          <li><b>From grid path to robot path.</b> An exact Euclidean distance transform gives each cell its clearance; planning tries obstacle inflation of 0.30, 0.25, 0.20 then 0.15&nbsp;m and keeps the widest that has a path. An elastic band centres the path in gaps, it is cut to the fewest straight segments that are no closer to obstacles, and every segment is re-checked against the map.</li>
-          <li><b>Safety.</b> A localization watchdog stops the robot when the SLAM pose jumps further than the robot could physically move (more than max(0.30&nbsp;m, 1&nbsp;m/s·dt) or max(60°, 180°/s·dt)), plus a 90&nbsp;s timeout and a stop that really stops.</li>
+    <ul class="metrics reveal">
+      <li class="metric glow"><b class="num">538<i>→</i><em>0</em></b><p>direction reversals on one route, in my simulator of the robot's controller. <b>The fix: a waypoint every 5&nbsp;cm.</b></p></li>
+      <li class="metric glow"><b class="num"><span data-count="7.3" data-dec="1">7.3</span><small>s</small></b><p>to arrive in that simulator after the fix. Before it, the robot twitched in place: 0.2&nbsp;m of progress in 25&nbsp;s.</p></li>
+      <li class="metric glow"><b class="num">0</b><p>dependencies. The heap, A*, the pub/sub hub and the TCP gateway are all standard-library Rust.</p></li>
+    </ul>
+    <details class="more">
+      <summary>How it works</summary>
+      <div class="more-body">
+        <ul class="pts">
+          <li><b>Search.</b> A* over the occupancy grid. The frontier is bucketed by f = g + h, and my binary min-heap service picks every expansion.</li>
+          <li><b>Clearance.</b> A distance transform gives every cell its distance to the nearest wall. The planner keeps the widest safety margin that still has a path, from 0.30&nbsp;m down to 0.15&nbsp;m, then straightens the route.</li>
+          <li><b>The twitch.</b> The robot's controller chases the nearest waypoint with a 0.15&nbsp;m lookahead. Five far-apart corners made it overshoot and reverse forever. I ported its control loop into a simulator to prove it, then resampled the path.</li>
+          <li><b>Safety.</b> A watchdog stops the robot if its position estimate jumps further than it could physically move, and the stop command overrides the controller.</li>
         </ul>
-      </div>
-      <div class="panel story">
-        <h3>What broke: the robot twitched in place</h3>
-        <p>My first paths were a handful of corner waypoints. On the real MBot the robot shook back and forth and barely moved. Reading the omni motion controller showed why: it tracks the <em>nearest</em> path pose with a 0.15&nbsp;m lookahead that assumes evenly, closely spaced poses, then drives at full speed toward it. With poses far apart it overshoots and reverses forever.</p>
-        <p>I wrote a simulator that ports that control loop, quirks and pose noise included, and counts velocity reversals. Same route, before and after resampling the path to one pose every 5&nbsp;cm:</p>
-        <div class="bars" role="img" aria-label="Velocity reversals: 538 with five corner waypoints, 0 with 77 dense poses">
-          <div class="bar"><span>5 corners</span><i class="bad" style="width:100%"></i><em>538 reversals</em></div>
-          <div class="bar"><span>77 poses, 5 cm</span><i style="width:0"></i><em>0 reversals</em></div>
-        </div>
-        <p>With corners it made 0.2&nbsp;m of progress in 25&nbsp;s; with dense poses it arrived in 7.3&nbsp;s. The same reading explained why a lone zero-velocity command could not stop it (the controller re-sends its own command every 20&nbsp;ms), so my stop now sends an empty path, a path holding only the current pose, and repeated zero velocities on one connection.</p>
-      </div>
-    </div>
-    <details class="code">
-      <summary>Read the code <span>Project1/src/astar.rs · the A* loop</span></summary>
-      <div class="codebar"><button type="button" class="copy">Copy</button></div>
+        <div class="code">
+          <div class="codebar"><span>Project1/src/astar.rs · the A* loop</span><button type="button" class="copy">Copy</button></div>
 <pre><code>while !buckets.is_empty() {
     let min_f = choose_priority(&amp;buckets, sorter, &amp;mut stats);   // asks /heap_sort
     let (_, current) = {
@@ -338,57 +438,67 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
         buckets.entry(next_g + h).or_insert_with(MinHeap::new).push((h, neighbor));
     }
 }</code></pre>
+        </div>
+      </div>
     </details>
   </div>
 </section>
 
-<section class="band zone" id="p2">
+<!-- ============ 02 ============ -->
+<section class="scene" id="p2">
   <div class="wrap">
-    <p class="kicker"><b>Project 2</b> · Pendularm · Python</p>
-    <h2>Arm physics, four integrators and PID control, derived by hand and checked against energy</h2>
-    <p class="intro">An <em>n</em>-link planar arm simulator: dynamics from the Lagrangian, written once for any number of links; Euler, midpoint, velocity Verlet and RK4 integrators; a multi-joint PID servo; and closed-form IK with an action node that only talks to the arm the way an outside client would, over <code>/joint_trajectory</code> and <code>/joint_states</code>.</p>
-    <div class="grid2">
+    <header class="scene-head reveal">
+      <span class="idx" aria-hidden="true">02</span>
+      <div>
+        <p class="mono"><b>Project 2</b> · Pendularm · Python</p>
+        <h2>Arm physics and control, from the equations up.</h2>
+        <p class="deck">A simulator for an arm with any number of links: the dynamics, four integrators and a PID controller, derived and coded by hand.</p>
+      </div>
+    </header>
+    <div class="media m-75 reveal">
       <figure>
-        <video controls playsinline preload="metadata" poster="media/p2_pendularm.jpg">
-          <source src="media/p2_pendularm.mp4" type="video/mp4">
-        </video>
-        <figcaption><span class="tag sim">Simulator</span>My live viewer on the 3-link arm: free fall with PID off, held out against gravity with PID on, then three IK goals.</figcaption>
+        <div class="fx"><div class="frame">
+          <span class="tag sim">Simulator</span>
+          <video data-auto muted loop controls playsinline preload="metadata" poster="media/p2_pendularm.jpg">
+            <source src="media/p2_pendularm.mp4" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption>My live viewer on a 3-link arm: free fall, held out against gravity by PID, then three reach goals.</figcaption>
       </figure>
-      <div class="stackfig">
-        <figure>
-          <img class="light" src="media/p2_energy.png" alt="Kinetic and potential energy oscillate in opposite directions while their sum stays flat at zero for ten seconds" width="774" height="230">
-          <figcaption><b>The physics check.</b> PID off, 10.5&nbsp;s of chaotic swinging at a 1&nbsp;ms RK4 step: T and V trade places and T&nbsp;+&nbsp;V stays flat (the readout said −0.0000&nbsp;J). Energy is computed by a separate oracle, not by the runtime's own code.</figcaption>
-        </figure>
-        <div class="panel">
-          <h3>The integrators, on f(t) = t from rest</h3>
-          <p style="font-size:15px;color:var(--muted)">Position at t&nbsp;=&nbsp;2&nbsp;s with dt&nbsp;=&nbsp;0.1, from my <code>/arm_sim/integration_step</code> service. Exact: t³/6 = 1.333333.</p>
-          <div class="bars" role="img" aria-label="Error at t equals 2: Euler 0.193, midpoint 0.0033, Verlet 0.0033, RK4 below one millionth">
-            <div class="bar"><span>Euler 1.140000</span><i class="bad" style="width:100%"></i><em>−0.193</em></div>
-            <div class="bar"><span>Midpoint 1.330000</span><i style="width:1.7%"></i><em>−0.0033</em></div>
-            <div class="bar"><span>Verlet 1.330000</span><i style="width:1.7%"></i><em>−0.0033</em></div>
-            <div class="bar"><span>RK4 1.333333</span><i style="width:0"></i><em>&lt; 10⁻⁶</em></div>
+      <div class="col">
+        <div class="viz">
+          <h3>Same step size, four integrators</h3>
+          <div class="bars" role="img" aria-label="Position error after 2 seconds: Euler 0.193, midpoint 0.0033, Verlet 0.0033, RK4 below one millionth">
+            <div class="bar"><span>Euler</span><i class="bad" style="--w:100%"></i><em>0.193</em></div>
+            <div class="bar"><span>Midpoint</span><i style="--w:1.7%"></i><em>0.0033</em></div>
+            <div class="bar"><span>Verlet</span><i style="--w:1.7%"></i><em>0.0033</em></div>
+            <div class="bar"><span>RK4</span><i style="--w:0%"></i><em>&lt; 10⁻⁶</em></div>
           </div>
+          <p>Position error after 2&nbsp;s on a test with a known answer.</p>
+        </div>
+        <div class="viz">
+          <h3>Energy, controller off</h3>
+          <img class="energy" src="media/p2_energy.png" alt="Kinetic and potential energy oscillate in opposite directions while their sum stays flat at zero for ten seconds" width="774" height="230">
+          <p>Kinetic and potential energy trade places. The total stays flat.</p>
         </div>
       </div>
     </div>
-    <div class="cols">
-      <div>
-        <h3>What I built</h3>
-        <ul>
-          <li><b>Dynamics without special cases.</b> Writing each link's absolute heading as φ = S·q reduces the kinetic energy to one constant coupling matrix and cosines of heading differences; Lagrange's equations then give M(q)q̈ + C(q,q̇)q̇ + G(q) = τ for any link count. Forward dynamics solves it with my own Gauss-Jordan elimination with partial pivoting.</li>
-          <li><b>Integrators</b> as small functions that each name their stages, so a wrong stage time shows up as a wrong convergence order in the tests.</li>
-          <li><b>PID with computed gains.</b> One hard-coded gain triple is right for one arm only: joint 1 of a 3-link arm swings roughly 25× the inertia the last joint does. Each joint's gains come from its own inertia M<sub>ii</sub> at the reset pose (ω&nbsp;=&nbsp;10&nbsp;rad/s, ζ&nbsp;=&nbsp;1.1), with an anti-windup clamp on the integral.</li>
+    <ul class="metrics reveal">
+      <li class="metric glow"><b class="num">&lt;10<sup>−6</sup></b><p>RK4 error on that test. Euler, at the same step size: 0.19.</p></li>
+      <li class="metric glow"><b class="num">0.0000<small>J</small></b><p>energy drift over 10.5&nbsp;s of chaotic swinging with the controller off: a check the code cannot fake.</p></li>
+      <li class="metric glow"><b class="num"><span data-count="25">25</span><small>×</small></b><p>roughly: the inertia at the first joint compared with the last. So every joint's PID gains are computed from its own inertia.</p></li>
+    </ul>
+    <details class="more">
+      <summary>How it works</summary>
+      <div class="more-body">
+        <ul class="pts">
+          <li><b>Dynamics.</b> M(q)q̈ + C(q, q̇)q̇ + G(q) = τ from the Lagrangian, written once for any number of links and solved with my own Gauss-Jordan elimination.</li>
+          <li><b>Integrators.</b> Euler, midpoint, velocity Verlet and RK4, each a small function that names its stages.</li>
+          <li><b>Control.</b> A multi-joint PID servo with anti-windup. Closed-form inverse kinematics sends it reach goals.</li>
+          <li><b>Checked independently.</b> An oracle recomputes the dynamics, the linear solves and the integrators a different way. The tests run bottom-up in eight layers, so the lowest failing layer names the broken function.</li>
         </ul>
-      </div>
-      <div class="panel story">
-        <h3>How I checked it</h3>
-        <p>An oracle recomputes everything a different way: dynamics from centre-of-mass Jacobians, linear solves by Cramer's rule, integrators from Butcher tableaux, and <code>f(t)</code> with Python's own parser. The tests run bottom-up in eight layers, so the lowest red layer names the broken function.</p>
-        <p>Conservation of energy is a check the code cannot talk its way around: if M, C and G do not come from one Lagrangian, or an integrator stage is off, T&nbsp;+&nbsp;V drifts instead of staying flat.</p>
-      </div>
-    </div>
-    <details class="code">
-      <summary>Read the code <span>Project2/arm_lib/pid.py · gains from inertia</span></summary>
-      <div class="codebar"><button type="button" class="copy">Copy</button></div>
+        <div class="code">
+          <div class="codebar"><span>Project2/arm_lib/pid.py · gains from inertia</span><button type="button" class="copy">Copy</button></div>
 <pre><code>def default_gains(inertia, bandwidth=DEFAULT_BANDWIDTH,
                   damping=DEFAULT_DAMPING, integral_rate=DEFAULT_INTEGRAL_RATE):
     """``(kp, ki, kd)`` lists for joints whose inertias are ``inertia``:
@@ -404,55 +514,68 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
     ki = [float(m) * alpha * w ** 3 for m in inertia]
     kd = [float(m) * 2.0 * zeta * w for m in inertia]
     return kp, ki, kd</code></pre>
+        </div>
+      </div>
     </details>
   </div>
 </section>
 
-<section class="band" id="p3">
+<!-- ============ 03 ============ -->
+<section class="scene" id="p3">
   <div class="wrap">
-    <p class="kicker"><b>Project 3</b> · Forward kinematics · Python</p>
-    <h2>Forward kinematics from real robot descriptions, from the screen to a real RX200</h2>
-    <p class="intro">My runtime reads a robot as raw URDF text, builds and validates its kinematic tree, and turns joint positions into the pose of every link, split into ROS-style nodes. The choreography the real arm performs below is the same file my runtime plays on screen beside it.</p>
-    <div class="grid3">
-      <figure id="p3-video">
-        <video controls playsinline preload="none" poster="media/p3_rx200.jpg">
-          <source src="media/p3_rx200.mp4" type="video/mp4">
-        </video>
-        <figcaption><span class="tag">Real robot</span><b>Project 3 on the RX200.</b> Unedited, real time (1:42). The arm runs <code>rx200_wave.json</code>, a Project&nbsp;3 choreography, from my USB control page: raise, wave twice, bow, stand, then back to rest.</figcaption>
-      </figure>
-      <figure>
-        <video controls playsinline preload="metadata" poster="media/p3_wave_sim.jpg">
-          <source src="media/p3_wave_sim.mp4" type="video/mp4">
-        </video>
-        <figcaption><span class="tag sim">Simulator</span>The same file, state for state, in my Project&nbsp;3 runtime: the FSM publishes setpoints, my joint servo publishes <code>/joint_states</code>, my FK publishes every link on <code>/xform_world</code>, and my viewer draws it.</figcaption>
-      </figure>
-      <div class="panel story">
-        <h3>Getting it safely onto hardware</h3>
-        <p>Before anything ran on the arm, I sampled every choreography along its joint-space moves with my FK: no joint within 0.05&nbsp;rad of a limit, and nothing from the forearm to the fingertips lower than 10&nbsp;cm above the base plane (the lowest point is 13&nbsp;cm).</p>
-        <p>The course supplied a USB servo driver. On top of it I added macOS support, a one-command web page that plays Project&nbsp;3 choreographies, and a ROS-free stand-in for the arm's rosbridge interface so my 3D viewer can drive the real arm.</p>
-        <p>Two hardware lessons: Apple's FTDI driver discards bytes still queued for transmit when the input buffer is flushed, so "write goals, then torque on" failed about half the time until every write waited to drain. And a loaded servo parks a few hundredths of a radian short of its goal, so on hardware a state counts as reached within 0.08&nbsp;rad, and a stalled joint ends the motion instead of hanging it.</p>
-      </div>
-    </div>
-    <div class="grid2">
-      <figure>
-        <video controls playsinline preload="metadata" poster="media/p3_dancer.jpg">
-          <source src="media/p3_dancer.mp4" type="video/mp4">
-        </video>
-        <figcaption><span class="tag sim">Simulator</span>My portfolio robot for Project&nbsp;3: a 38-link, 35-joint URDF I wrote from boxes, cylinders and spheres, dancing a finite-state-machine choreography. Every link is placed from my <code>/xform_world</code> matrices; the viewer never corrects them.</figcaption>
-      </figure>
+    <header class="scene-head reveal">
+      <span class="idx" aria-hidden="true">03</span>
       <div>
-        <h3>What I built</h3>
-        <ul>
-          <li><b>URDF interpretation.</b> Root finding, parent-child links, defaults and nine validity rules; every rejection names its rule. Real files are big, so every hop carries lines up to 4&nbsp;MiB.</li>
-          <li><b>My own 3D math.</b> Unit quaternions (Hamilton product), fixed-axis roll-pitch-yaw, axis-angle, rigid transforms and 4×4 matrices, with <code>T_joint(q) = T_origin · T_motion(q)</code> composed down every branch of the tree.</li>
-          <li><b>ROS-style nodes.</b> <code>param_server</code>, <code>robot_state_publisher</code> (<code>/tf</code>), <code>robot_world_state_publisher</code> (<code>/xform_world</code>), plus a joint servo and a finite state machine for choreography.</li>
-          <li><b>A viewer that doubts me.</b> My three.js viewer recomputes FK independently at the autograder's 10⁻⁴ tolerance and, when a link is wrong, tries the classic mistakes (Rx·Ry·Rz order, T_motion·T_origin, a transposed matrix…) to name the one I made.</li>
-        </ul>
+        <p class="mono"><b>Project 3</b> · Forward kinematics · Python</p>
+        <h2>One choreography file.<br>Simulator and real arm.</h2>
+        <p class="deck">My runtime reads a robot description and computes where every link is. The same choreography plays in my 3D viewer and on a real RX200.</p>
       </div>
+    </header>
+    <div class="media m-p3 reveal">
+      <figure id="p3-video">
+        <div class="fx"><div class="frame tall">
+          <span class="tag real">Real robot</span>
+          <video controls playsinline preload="none" poster="media/p3_rx200.jpg">
+            <source src="media/p3_rx200.mp4" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption><b>Project 3 on the RX200.</b> Uncut, real time (1:42). The arm plays <code>rx200_wave.json</code>, a Project&nbsp;3 choreography, from my USB control page: raise, wave twice, bow, stand, rest.</figcaption>
+      </figure>
+      <figure>
+        <div class="fx"><div class="frame tall">
+          <span class="tag sim">Simulator</span>
+          <video data-auto muted loop controls playsinline preload="metadata" poster="media/p3_wave_sim.jpg">
+            <source src="media/p3_wave_sim.mp4" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption>The same file in my Project&nbsp;3 runtime. My forward kinematics places every link.</figcaption>
+      </figure>
+      <figure>
+        <div class="fx"><div class="frame">
+          <span class="tag sim">Simulator</span>
+          <video data-auto muted loop controls playsinline preload="metadata" poster="media/p3_dancer.jpg">
+            <source src="media/p3_dancer.mp4" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption>A 35-joint dancer I modelled to stress-test the math.</figcaption>
+      </figure>
     </div>
-    <details class="code">
-      <summary>Read the code <span>Project 3/src/kinematics/joint_kinematics.py · one joint's transform</span></summary>
-      <div class="codebar"><button type="button" class="copy">Copy</button></div>
+    <ul class="metrics reveal">
+      <li class="metric glow"><b class="num">1:42</b><p>of uncut video: a real RX200 playing the same file as the simulator.</p></li>
+      <li class="metric glow"><b class="num"><span data-count="35">35</span></b><p>joints in the dancer, every link placed by my own transforms.</p></li>
+      <li class="metric glow"><b class="num"><span data-count="13">13</span><small>cm</small></b><p>the lowest the forearm, wrist or gripper gets above the base plane. I checked every move with my own kinematics before the real arm ran.</p></li>
+    </ul>
+    <details class="more">
+      <summary>How it works</summary>
+      <div class="more-body">
+        <ul class="pts">
+          <li><b>URDF in, poses out.</b> The runtime parses raw URDF, validates the tree against nine rules and composes T<sub>origin</sub> · T<sub>motion</sub>(q) down every branch, with my own quaternions and 4×4 transforms.</li>
+          <li><b>ROS-style nodes.</b> A parameter server, state publishers for <code>/tf</code> and <code>/xform_world</code>, a joint servo and a finite-state machine for choreography.</li>
+          <li><b>Onto hardware.</b> The course supplied a USB servo driver. I added macOS support and a one-command web page that plays Project&nbsp;3 choreographies on the arm.</li>
+          <li><b>Two hardware lessons.</b> The macOS serial driver dropped bytes when flushed, so every write now waits to drain. A loaded servo parks slightly short of its goal, so a move counts as reached within 0.08&nbsp;rad and a stalled joint ends the move.</li>
+        </ul>
+        <div class="code">
+          <div class="codebar"><span>Project 3/src/kinematics/joint_kinematics.py · one joint</span><button type="button" class="copy">Copy</button></div>
 <pre><code>def motion_transform(joint: Joint, q: float) -&gt; Transform:
     """T_motion(q): what moving the joint to position q does, in the joint frame."""
     if joint.type in (REVOLUTE, CONTINUOUS):
@@ -468,48 +591,67 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
 def joint_transform(joint: Joint, q: float) -&gt; Transform:
     """T_joint(q) = T_origin . T_motion(q)   (never T_motion . T_origin)."""
     return transform.compose(origin_transform(joint), motion_transform(joint, q))</code></pre>
+        </div>
+      </div>
     </details>
   </div>
 </section>
 
-<section class="band zone" id="p4">
+<!-- ============ 04 ============ -->
+<section class="scene" id="p4">
   <div class="wrap">
-    <p class="kicker"><b>Project 4</b> · Inverse kinematics · Python</p>
-    <h2>Jacobian inverse kinematics that puts the RX200's gripper within a millimetre</h2>
-    <p class="intro">Three services on top of my Project 3 math: the manipulator Jacobian of any chain in any URDF, one gradient step (Jacobian transpose or damped least squares), and the full solve. To see it work I had my Project&nbsp;4 solver plan a star in the air for the RX200's gripper and played the answers through my Project&nbsp;3 runtime and viewer.</p>
-    <div class="grid2">
+    <header class="scene-head reveal">
+      <span class="idx" aria-hidden="true">04</span>
+      <div>
+        <p class="mono"><b>Project 4</b> · Inverse kinematics · Python</p>
+        <h2>Name a point.<br>The math finds the joints.</h2>
+        <p class="deck">Jacobian-based inverse kinematics for any robot description, solved with my own linear algebra.</p>
+      </div>
+    </header>
+    <figure class="lab reveal">
+      <div class="fx"><div class="frame">
+        <span class="tag live">Live · try it</span>
+        <div class="lab-hud" aria-hidden="true"><b id="ik-mode">Auto · drawing a star</b><span id="ik-err">error 0.0 mm</span></div>
+        <canvas id="ik-canvas" role="img" aria-label="Interactive demo: a four-joint robot arm follows your pointer by solving inverse kinematics. Left alone, it draws a star."></canvas>
+      </div></div>
+      <figcaption><b>Move your pointer over the arm, or tap.</b> It solves inverse kinematics in your browser with damped least squares, the method from Project&nbsp;4. This demo is JavaScript; the project solver is Python.</figcaption>
+    </figure>
+    <div class="media m-75 reveal">
       <figure>
-        <video controls playsinline preload="metadata" poster="media/p4_ik_star.jpg">
-          <source src="media/p4_ik_star.mp4" type="video/mp4">
-        </video>
-        <figcaption><span class="tag sim">Simulator</span>141 targets on a 16&nbsp;cm star in front of the arm. Each was solved by <code>/ik/solve_robot</code> (damped least squares, 1&nbsp;mm tolerance) starting from the previous answer: all 141 converged, worst error 0.94&nbsp;mm, median 0.34&nbsp;mm, one or two iterations each (the first took four).</figcaption>
+        <div class="fx"><div class="frame">
+          <span class="tag sim">Simulator</span>
+          <video data-auto muted loop controls playsinline preload="metadata" poster="media/p4_ik_star.jpg">
+            <source src="media/p4_ik_star.mp4" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption>My Project&nbsp;4 solver draws a 16&nbsp;cm star with the RX200's gripper, shown in my Project&nbsp;3 viewer.</figcaption>
       </figure>
-      <div class="panel">
-        <h3>Why the method matters</h3>
-        <p style="font-size:15px;color:var(--muted)">Distance from the gripper to a target 19&nbsp;cm away, per iteration, same start pose, from my <code>/ik/solve_robot</code>.</p>
+      <div class="viz" id="ik-viz">
+        <h3>Distance to a target 19 cm away</h3>
         <ul class="legend">
-          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--coral);stroke-width:2.4"/></svg>Jᵀe, α = 1</li>
-          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--accent);stroke-width:2.4"/></svg>pseudoinverse, α = 0.5</li>
-          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--accent);stroke-width:2.4;stroke-dasharray:6 4"/></svg>damped, λ = 0.05</li>
-          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7"/></svg>1 mm tolerance</li>
+          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" style="stroke:var(--coral);stroke-width:2.4"/></svg>gradient steps</li>
+          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" style="stroke:var(--cyan);stroke-width:2.4"/></svg>pseudoinverse</li>
+          <li><svg aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" style="stroke:var(--blue);stroke-width:2.4;stroke-dasharray:6 4"/></svg>damped least squares</li>
         </ul>
-        <div class="chart"><svg id="ik-chart" role="img" aria-label="Log-scale error against iterations. Jacobian transpose is still 6 millimetres off after 60 steps. The pseudoinverse and damped least squares halve the error each step, pass 1 millimetre after 8 and 9 steps and converge below a nanometre after about 30."></svg></div>
-        <p style="font-size:15px;margin-top:8px">Jᵀe follows the gradient and crawls (6&nbsp;mm left after 60 steps). The pseudoinverse solves for the step instead and halves the error every iteration at α&nbsp;=&nbsp;0.5. Damping (λ&nbsp;=&nbsp;0.05) costs one iteration here and keeps the step bounded near singularities, which is why the star uses it.</p>
+        <div class="chart"><svg id="ik-chart" role="img" aria-label="Log-scale error against iterations. Gradient steps are still 6 millimetres off after 60 iterations. The pseudoinverse and damped least squares pass 1 millimetre after 8 and 9 iterations and keep converging."></svg></div>
+        <p>Damped least squares is within 1&nbsp;mm after 9 steps. Gradient steps are still 6&nbsp;mm away after 60.</p>
       </div>
     </div>
-    <div class="cols">
-      <div>
-        <h3>What I built</h3>
-        <ul>
-          <li><b>The Jacobian, row by row.</b> Revolute joint: [ẑ × (p<sub>e</sub> − p<sub>i</sub>) ; ẑ] with the axis normalized; prismatic: [R<sub>i</sub>a ; 0] with the axis as written. Tested against finite differences of my own FK.</li>
-          <li><b>The step.</b> Δq = α·Jᵀe, or α·Jᵀ(JJᵀ + λ²I)⁻¹e solved by my Gaussian elimination with partial pivoting; with fewer joints than task directions it switches to the smaller, non-singular form. Full-pose steps add the rotation vector of R<sub>target</sub>R<sub>e</sub>ᵀ.</li>
-          <li><b>An honest solve loop.</b> Measure, test the tolerance, step, clamp to joint limits; <code>converged</code> is decided from the very configuration it returns, and an unreachable target is a normal "not converged" answer with its true error.</li>
+    <ul class="metrics reveal">
+      <li class="metric glow"><b class="num"><span data-count="141">141</span><small>/141</small></b><p>targets reached while drawing the star.</p></li>
+      <li class="metric glow"><b class="num"><span data-count="0.94" data-dec="2">0.94</span><small>mm</small></b><p>worst error. The median is 0.34&nbsp;mm.</p></li>
+      <li class="metric glow"><b class="num">1–2</b><p>iterations per target, each starting from the previous answer. The first took 4.</p></li>
+    </ul>
+    <details class="more">
+      <summary>How it works</summary>
+      <div class="more-body">
+        <ul class="pts">
+          <li><b>The Jacobian, row by row.</b> [ẑ × (p<sub>e</sub> − p<sub>i</sub>) ; ẑ] for a revolute joint and [R<sub>i</sub>a ; 0] for a prismatic one, tested against finite differences of my own forward kinematics.</li>
+          <li><b>The step.</b> Δq = α·Jᵀ(JJᵀ + λ²I)⁻¹e, solved with my Gaussian elimination. The damping keeps the step bounded near singularities.</li>
+          <li><b>An honest solve loop.</b> Measure, test the tolerance, step, clamp to the joint limits. An unreachable target comes back as "not converged" with its true error.</li>
         </ul>
-      </div>
-      <div>
-        <details class="code" style="margin-top:0">
-          <summary>Read the code <span>Project 4/src/kinematics/jacobian.py · one row</span></summary>
-          <div class="codebar"><button type="button" class="copy">Copy</button></div>
+        <div class="code">
+          <div class="codebar"><span>Project 4/src/kinematics/jacobian.py · one row</span><button type="button" class="copy">Copy</button></div>
 <pre><code>def jacobian_row(joint: Joint, joint_frame: Transform, end_point: Vec3) -&gt; List[float]:
     """One movable joint's row ``[v ; w]``, given its frame (p_i, R_i) and p_e."""
     if joint.type == PRISMATIC:
@@ -520,99 +662,126 @@ def joint_transform(joint: Joint, q: float) -&gt; Transform:
     lever = vec3.sub(end_point, joint_frame.translation)                            # p_e - p_i
     linear = vec3.cross(z, lever)                                                   # z x (p_e - p_i)
     return [linear.x, linear.y, linear.z, z.x, z.y, z.z]</code></pre>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="evidence">
-  <div class="wrap">
-    <p class="kicker"><b>Proof</b> · for the investor's question</p>
-    <h2>How you can tell this is my ability, not just an AI's output</h2>
-    <p class="intro">Anyone can generate code. What is hard to fake is finding and fixing bugs in it under exam conditions, explaining why each number is right, and making a physical robot behave.</p>
-    <div class="ev">
-      <div class="panel">
-        <h3>Bugs planted in my code, found without AI</h3>
-        <div class="scores">
-          <p class="big">10/10 <small>Challenge 1 · located, 8 fixed</small></p>
-          <p class="big">3/3 <small>Challenge 2</small></p>
         </div>
-        <p><b>Mutation Challenge 1</b> (29 October 2026): staff planted 10 bugs in the core algorithms of my own submitted Projects&nbsp;1–3: the A* steps and the heap, the integrators, PID terms and arm dynamics, and the FK math. I worked for 90 minutes on an offline course laptop under a signed pledge of no AI tools and no outside help. I located all 10 and fixed 8 correctly.</p>
-        <p><b>Mutation Challenge 2</b> (December 2026): one bug in each of my Projects&nbsp;1, 3 and 4, with every comment and docstring stripped from the code. Again offline and with no AI tools. I scored 3/3.</p>
       </div>
-      <div class="panel">
-        <h3>Tests built to explain, not just to pass</h3>
-        <p>Each project has an independent oracle that computes the same answers a different way, golden outputs recorded from verified code, and bottom-up layers so the lowest failing layer names the broken function. Checks print the classic mistake they match. Run on 12 December 2026, all passing:</p>
-        <div class="scroll"><table>
-          <thead><tr><th>Project</th><th>Layers</th><th class="n">Tests</th></tr></thead>
-          <tbody>
-            <tr><td>P1 Rust unit tests</td><td>planner, heap, grid</td><td class="n">29</td></tr>
-            <tr><td>P2 Pendularm</td><td>8, expr → golden</td><td class="n">556</td></tr>
-            <tr><td>P3 forward kinematics</td><td>5, math → golden</td><td class="n">766</td></tr>
-            <tr><td>P4 inverse kinematics</td><td>6, math → golden</td><td class="n">924</td></tr>
-          </tbody>
-        </table></div>
-        <p style="font-size:14px;color:var(--muted);margin-top:8px">Fast layers only (no sockets). Each project also has end-to-end tests over TCP, the way the autograder sees it.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ stack ============ -->
+<section class="scene" id="stack">
+  <div class="wrap">
+    <header class="scene-head reveal" style="grid-template-columns:minmax(0,1fr)">
+      <div>
+        <p class="mono"><b>Architecture</b> · how the four fit together</p>
+        <h2>One middleware under all four.</h2>
+        <p class="deck">I wrote the publish/subscribe hub and its TCP/JSON gateway once. Every project, my viewers, the autograder and both robots are ordinary clients of it.</p>
       </div>
-      <div class="panel">
-        <h3>Hardware does not take shortcuts</h3>
-        <ul>
-          <li>Two unedited, real-time videos of lab robots running this code.</li>
-          <li>Failures diagnosed from first principles: a controller's lookahead, a serial driver's flush, a servo's load sag.</li>
-          <li>Safety I can explain line by line: FK-checked paths, joint limits, speed caps, stall stop, a localization watchdog, a stop that overrides the controller.</li>
-          <li>Every simulated clip on this page is labelled as one.</li>
-        </ul>
-      </div>
+    </header>
+    <div class="reveal">
+      <ul class="nodes" aria-label="Projects">
+        <li><b>Project 1</b>A* planner<small>Rust</small></li>
+        <li><b>Project 2</b>Arm simulator<small>Python</small></li>
+        <li><b>Project 3</b>Forward kinematics<small>Python</small></li>
+        <li><b>Project 4</b>Inverse kinematics<small>Python</small></li>
+      </ul>
+      <div class="wires" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hub"><b>My middleware</b><span>publish/subscribe hub · services · TCP/JSON gateway</span></div>
+      <div class="wires up" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <ul class="nodes" aria-label="Clients">
+        <li class="hw"><b>Real robot</b>MBot Omni</li>
+        <li class="hw"><b>Real robot</b>RX200 arm</li>
+        <li><b>Mine</b>3D viewer and control pages</li>
+        <li><b>Course</b>Autograder</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="band pitch" id="pitch">
+<!-- ============ proof ============ -->
+<section class="scene" id="evidence">
   <div class="wrap">
-    <p class="kicker"><b>Pitch</b> · what I would build with the investment</p>
-    <h2>Benchhand: robot arms that a small lab can set up and teach in an afternoon</h2>
-    <div class="pcards">
-      <div class="pcard">
-        <h3>Opportunity</h3>
-        <p>Small labs, classrooms and workshops repeat the same bench motions all day. Capable desktop arms exist, but getting one to do anything still means a Linux machine, ROS, vendor packages and safety tuning: a specialist most small teams do not have. This semester I drove an RX200 with none of that: one USB cable, one web page.</p>
-      </div>
-      <div class="pcard">
-        <h3>Planned result</h3>
-        <p>An arm kit with a laptop app. Teach a task by guiding the arm by hand or clicking where it should reach (inverse kinematics), then replay it as a choreography. Safety is on by default: limits, speed caps, stall stops and every path checked in simulation first. Next, the same software on a mobile base so one robot serves several benches.</p>
-      </div>
-      <div class="pcard">
-        <h3>Return, and how we measure it</h3>
-        <ul>
-          <li><b>Time to first task</b> for a non-roboticist; target under one hour.</li>
-          <li><b>Hours saved</b> per arm per week, and months to pay back the arm.</li>
-          <li><b>Trust:</b> safety stops and failures per 100 hours, published openly.</li>
-          <li><b>Access:</b> labs and classrooms using a robot for the first time.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="pvid">
+    <header class="scene-head reveal" style="grid-template-columns:minmax(0,1fr)">
       <div>
+        <p class="mono"><b>Proof</b> · the investor's question</p>
+        <h2>My ability, or an AI's output?</h2>
+        <p class="deck">Anyone can generate code. These three things are much harder to fake.</p>
+      </div>
+    </header>
+    <div class="proofgrid reveal">
+      <article class="ptile hot glow">
+        <b class="num"><span data-count="13">13</span><small>/13</small></b>
+        <h3>planted bugs found. Offline, no AI.</h3>
+        <p>Course staff planted bugs in my own submitted code. Challenge 1: I located all 10 and fixed 8 in 90 minutes. Challenge 2: 3 of 3, with every comment stripped from the code.</p>
+      </article>
+      <article class="ptile glow">
+        <b class="num"><span data-count="2275">2,275</span></b>
+        <h3>tests, all passing</h3>
+        <p>Each project is checked by an independent oracle that computes the same answers a different way.</p>
+      </article>
+      <article class="ptile glow">
+        <b class="num"><span data-count="2">2</span></b>
+        <h3>real robots, uncut video</h3>
+        <p>Hardware does not take shortcuts. Both robots run this code in real time.</p>
+      </article>
+    </div>
+    <details class="more">
+      <summary>The details</summary>
+      <div class="more-body">
+        <ul class="pts">
+          <li><b>Mutation Challenge 1</b> (29 October 2026). Staff planted 10 bugs in the core algorithms of my submitted Projects&nbsp;1–3: the A* steps and the heap, the integrators, PID terms and arm dynamics, and the forward-kinematics math. I worked for 90 minutes on an offline course laptop under a signed pledge of no AI tools and no outside help. I located all 10 and fixed 8 correctly.</li>
+          <li><b>Mutation Challenge 2</b> (December 2026). One bug in each of my Projects&nbsp;1, 3 and 4, with every comment and docstring stripped from the code. Again offline and with no AI tools. I scored 3/3.</li>
+          <li><b>Hardware.</b> I diagnosed the failures from first principles: a controller's lookahead, a serial driver's flush, a servo's load sag. Every simulated clip on this page is labelled as one.</li>
+        </ul>
+        <div>
+          <table>
+            <thead><tr><th>Tests, run 12 December 2026</th><th>Layers</th><th class="n">Passing</th></tr></thead>
+            <tbody>
+              <tr><td>P1 Rust unit tests</td><td>planner, heap, grid</td><td class="n">29</td></tr>
+              <tr><td>P2 Pendularm</td><td>8, expr → golden</td><td class="n">556</td></tr>
+              <tr><td>P3 forward kinematics</td><td>5, math → golden</td><td class="n">766</td></tr>
+              <tr><td>P4 inverse kinematics</td><td>6, math → golden</td><td class="n">924</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:14px;color:var(--dim);margin-top:12px">Fast layers only (no sockets). Each project also has end-to-end tests over TCP, the way the autograder sees it. The layers run bottom-up, so the lowest failing layer names the broken function.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ pitch ============ -->
+<section class="scene pitch" id="pitch">
+  <div class="wrap">
+    <header class="scene-head reveal" style="grid-template-columns:minmax(0,1fr)">
+      <div>
+        <p class="mono"><b>Pitch</b> · what I would build with the investment</p>
+        <h2>Benchhand: a robot arm any small lab can teach in an afternoon.</h2>
+      </div>
+    </header>
+    <div class="pitchgrid reveal">
+      <div class="fx"><div class="frame">
         <video id="pitch-video" controls playsinline preload="metadata" poster="media/pitch.jpg" aria-label="Benchhand pitch video">
           <source src="media/pitch.mp4" type="video/mp4">
           <track kind="captions" srclang="en" label="English" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00:00:00.900%20-->%2000:00:05.906%0AMeet%20Benchhand:%20robot%20arms%20that%20a%20small%20lab%20can%20set%20up%20and%20teach%20in%20an%20afternoon.%0A%0A00:00:07.083%20-->%2000:00:17.393%0AWalk%20into%20a%20small%20lab,%20a%20classroom%20or%20a%20workshop,%20and%20you%20will%20see%20people%20repeating%20the%20same%20motions%20all%20day:%20moving%20samples,%20loading%20fixtures,%20sorting%20parts.%0A%0A00:00:17.473%20-->%2000:00:20.825%0ACapable%20desktop%20robot%20arms%20already%20exist.%0A%0A00:00:20.905%20-->%2000:00:30.100%0AWhat%20stops%20small%20teams%20is%20everything%20before%20the%20first%20useful%20move:%20a%20Linux%20machine,%20ROS,%20vendor%20packages,%20calibration%20and%20safety%20tuning.%0A%0A00:00:30.180%20-->%2000:00:33.648%0AThat%20takes%20a%20specialist%20most%20small%20teams%20do%20not%20have.%0A%0A00:00:34.817%20-->%2000:00:37.021%0AThe%20prototype%20already%20works.%0A%0A00:00:37.101%20-->%2000:00:40.209%0AThe%20RX200%20arm%20normally%20runs%20on%20ROS.%0A%0A00:00:40.289%20-->%2000:00:47.106%0AHere,%20a%20laptop%20drives%20it%20with%20one%20USB%20cable%20and%20one%20web%20page,%20using%20kinematics%20written%20from%20scratch.%0A%0A00:00:47.186%20-->%2000:00:56.173%0ASafety%20is%20on%20by%20default:%20joint%20limits,%20speed%20caps,%20stall%20stops,%20and%20every%20path%20checked%20in%20simulation%20before%20it%20touches%20hardware.%0A%0A00:00:57.350%20-->%2000:01:01.288%0ABenchhand%20turns%20that%20into%20a%20product:%20an%20arm%20and%20a%20laptop%20app.%0A%0A00:01:01.368%20-->%2000:01:08.418%0AYou%20teach%20a%20task%20by%20guiding%20the%20arm%20by%20hand,%20or%20by%20clicking%20where%20it%20should%20reach,%20and%20inverse%20kinematics%20does%20the%20rest.%0A%0A00:01:08.498%20-->%2000:01:12.511%0AThe%20app%20checks%20the%20path%20in%20simulation,%20then%20replays%20it%20safely.%0A%0A00:01:12.591%20-->%2000:01:18.692%0ANext,%20the%20same%20software%20runs%20on%20a%20mobile%20base,%20so%20one%20robot%20can%20serve%20several%20benches.%0A%0A00:01:19.850%20-->%2000:01:22.335%0AWe%20will%20measure%20the%20return%20in%20four%20ways.%0A%0A00:01:22.415%20-->%2000:01:27.812%0ATime%20to%20first%20task:%20someone%20who%20is%20not%20a%20roboticist%20should%20be%20productive%20in%20under%20an%20hour.%0A%0A00:01:27.892%20-->%2000:01:32.981%0AHours%20saved%20per%20arm%20per%20week,%20and%20how%20many%20months%20until%20the%20arm%20pays%20for%20itself.%0A%0A00:01:33.061%20-->%2000:01:38.102%0ATrust:%20safety%20stops%20and%20failures%20per%20hundred%20hours,%20published%20openly.%0A%0A00:01:38.182%20-->%2000:01:42.971%0AAnd%20access:%20how%20many%20labs%20and%20classrooms%20use%20a%20robot%20for%20the%20first%20time.%0A%0A00:01:44.150%20-->%2000:01:47.778%0ARobots%20should%20not%20need%20a%20robotics%20specialist%20to%20be%20useful.%0A%0A00:01:47.858%20-->%2000:01:52.167%0ABenchhand%20puts%20a%20capable,%20safe%20arm%20within%20reach%20of%20every%20small%20lab.%0A%0A00:01:52.247%20-->%2000:01:53.361%0AThank%20you.%0A%0A">
         </video>
-      </div>
-      <div>
-        <p>A two-minute, MHacks-style pitch: the opportunity, the planned result and how its return would be measured, kept high-level. The footage in it is the real RX200 and my simulator.</p>
-        <p style="font-size:15px;color:#d4dcff">Narrated with a text-to-speech voice; captions are in the player.</p>
-        <p><a class="btn" href="pitch.html">Open the pitch slides</a></p>
+      </div></div>
+      <div class="pcards">
+        <div class="pcard glow"><h3>Opportunity</h3><p>Small labs repeat the same bench motions all day. Capable arms exist, but setting one up still takes a robotics specialist.</p></div>
+        <div class="pcard glow"><h3>Planned result</h3><p>An arm kit and a laptop app. Teach a task by hand or by clicking a target, check it in simulation, replay it safely.</p></div>
+        <div class="pcard glow"><h3>Return, and how we measure it</h3><p>Time to first task (target: under an hour), hours saved per arm, safety stops per 100 hours, and labs using a robot for the first time.</p></div>
       </div>
     </div>
+    <p class="pitchnote reveal"><a class="btn ghost" href="pitch.html">Open the pitch slides</a><span>The footage is the real RX200 and my simulator. Narrated with a text-to-speech voice; captions are in the player.</span></p>
   </div>
 </section>
 </main>
 
-<footer class="band">
+<footer>
   <div class="wrap">
     <div>
-      <p><b style="color:var(--ink)">Harry Fang</b> · EECS 367 / ROB 511 (AutoRob) · Projects 1–4 · December 2026</p>
-      <p>The two robot videos in the project sections are complete, real-time recordings, compressed for the web; the loops at the top of the page are excerpts from them. Clips marked <em>Simulator</em> were recorded from my own tools. The page is plain HTML, CSS and JavaScript and works offline.</p>
+      <p><b>Harry Fang</b> · EECS 367 / ROB 511 (AutoRob) · Projects 1–4 · December 2026</p>
+      <p>The two robot videos in the project sections are complete, real-time recordings, compressed for the web; the loops at the top of the page are excerpts from them. Clips marked Simulator were recorded from my own tools. The one marked Live is a JavaScript demo.</p>
     </div>
     <div>
       <p>RX200 description and meshes © Trossen Robotics (Interbotix), BSD-3-Clause, used unmodified. The MBot Omni and the RX200 belong to the course lab.</p>
@@ -621,71 +790,302 @@ def joint_transform(joint: Joint, q: float) -&gt; Transform:
 </footer>
 
 <script>
-{
-  const ik = {
-    jt:[0.191,0.175,0.161,0.148,0.137,0.127,0.118,0.109,0.102,0.0948,0.0883,0.0824,0.0769,0.0717,0.067,0.0625,0.0584,0.0546,0.051,0.0477,0.0446,0.0417,0.039,0.0365,0.0342,0.0321,0.0301,0.0282,0.0265,0.0249,0.0234,0.0221,0.0208,0.0196,0.0185,0.0175,0.0165,0.0156,0.0148,0.014,0.0133,0.0127,0.0121,0.0115,0.011,0.0105,0.01,0.00958,0.00918,0.00881,0.00847,0.00814,0.00784,0.00755,0.00728,0.00703,0.00679,0.00657,0.00636,0.00616,0.00597],
-    pinv:[0.191,0.104,0.0532,0.0265,0.0131,0.00654,0.00326,0.00163,0.000815,0.000407,0.000204,0.000102,5.09e-05,2.54e-05,1.27e-05,6.36e-06,3.18e-06,1.59e-06,7.95e-07,3.98e-07,1.99e-07,9.94e-08,4.97e-08,2.48e-08,1.24e-08,6.21e-09,3.11e-09,1.55e-09,7.76e-10],
-    dls:[0.191,0.106,0.0564,0.0294,0.0153,0.00797,0.00418,0.00219,0.00116,0.000609,0.000322,0.000171,9.05e-05,4.81e-05,2.56e-05,1.37e-05,7.32e-06,3.92e-06,2.11e-06,1.13e-06,6.11e-07,3.3e-07,1.79e-07,9.69e-08,5.26e-08,2.86e-08,1.56e-08,8.51e-09,4.65e-09,2.54e-09,1.39e-09,7.62e-10]
-  };
-  const svg = document.getElementById('ik-chart');
-  const NS = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
-  const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight;
-    if (!W) return;
-    svg.replaceChildren();
-    const css = getComputedStyle(document.documentElement);
-    const accent = css.getPropertyValue('--accent').trim() || '#1240e0';
-    const coral = css.getPropertyValue('--coral').trim() || '#e2492f';
-    const line = css.getPropertyValue('--line').trim() || '#d3daf3';
-    const m = { l: 62, r: 14, t: 10, b: 44 };
-    const x = i => m.l + (W - m.l - m.r) * i / 60;
-    const ymin = -10, ymax = 0;
-    const y = v => m.t + (H - m.t - m.b) * (ymax - Math.log10(Math.max(v, 1e-10))) / (ymax - ymin);
-    const ticks = [[1e-1, '10 cm'], [1e-2, '1 cm'], [1e-3, '1 mm'], [1e-5, '10 µm'], [1e-7, '0.1 µm'], [1e-9, '1 nm']];
-    for (const [v, label] of ticks) {
-      svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: line, 'stroke-width': 1 }));
-      svg.append(el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, label));
-    }
-    for (const i of [0, 10, 20, 30, 40, 50, 60]) svg.append(el('text', { x: x(i), y: H - 24, 'text-anchor': 'middle' }, String(i)));
-    svg.append(el('text', { x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle' }, 'iterations'));
-    // 1 mm tolerance line
-    svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y(1e-3), y2: y(1e-3), stroke: accent, 'stroke-width': 1.2, 'stroke-dasharray': '4 4', opacity: 0.7 }));
-    const series = [
-      { d: ik.jt, color: coral, name: 'Jᵀe, α 1.0', dash: '' },
-      { d: ik.pinv, color: accent, name: 'pseudoinverse', dash: '' },
-      { d: ik.dls, color: accent, name: 'damped, λ 0.05', dash: '6 4' }
-    ];
-    for (const s of series) {
-      const pts = s.d.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-      svg.append(el('polyline', { points: pts, fill: 'none', stroke: s.color, 'stroke-width': 2.4, 'stroke-dasharray': s.dash, 'stroke-linejoin': 'round' }));
-      const last = s.d.length - 1;
-      svg.append(el('circle', { cx: x(last), cy: y(s.d[last]), r: 3.5, fill: s.color }));
-    }
-  };
-  const ro = new ResizeObserver(draw);
-  ro.observe(svg);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasIO = 'IntersectionObserver' in window;
 
-  // copy buttons
-  for (const b of document.querySelectorAll('button.copy')) {
-    b.addEventListener('click', async () => {
-      const code = b.closest('details').querySelector('code').textContent;
-      try { await navigator.clipboard.writeText(code); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select and copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  /* ---- numbers that count up ---- */
+  const countUp = el => {
+    if (el._done) return;
+    el._done = true;
+    const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+    if (rm.matches || !to) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  /* ---- reveal on scroll ---- */
+  const shown = el => {
+    el.classList.add('in');
+    $$('[data-count]', el).forEach(countUp);
+  };
+  const reveals = $$('.reveal');
+  if (hasIO) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { shown(e.target); io.unobserve(e.target); }
+    }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(shown);
+  setTimeout(() => $$('.stats [data-count]').forEach(countUp), 700);
+
+  /* ---- nav: solid on scroll, progress, current section ---- */
+  const nav = $('#nav'), prog = $('#prog');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = root.scrollHeight - innerHeight;
+      nav.classList.toggle('solid', scrollY > 24);
+      prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+  if (hasIO) {
+    const links = new Map($$('#nav nav a').map(a => [a.getAttribute('href').slice(1), a]));
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.removeAttribute('aria-current'));
+      const a = links.get(e.target.id);
+      if (a) a.setAttribute('aria-current', 'true');
+    }), { rootMargin: '-42% 0px -55% 0px' });
+    ['top', ...links.keys()].forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
+  }
+
+  /* ---- clips that play while they are on screen ---- */
+  if (hasIO && !rm.matches) {
+    const vo = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        if (!v._userPaused && v.paused) { v._code = true; v.play().catch(() => {}).then(() => { v._code = false; }); }
+      } else if (!v.paused) { v._code = true; v.pause(); }
+    }), { threshold: [0, 0.5] });
+    $$('video[data-auto]').forEach(v => {
+      v.muted = true;
+      v.addEventListener('pause', () => { if (v._code) v._code = false; else if (!v.ended) v._userPaused = true; });
+      v.addEventListener('play', () => { v._userPaused = false; });
+      vo.observe(v);
     });
   }
 
-  // hero loops respect reduced motion
-  const loops = document.querySelectorAll('video.loop');
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
-  const applyMotion = () => loops.forEach(v => { if (rm.matches) { v.pause(); v.controls = true; } else { v.play().catch(() => {}); } });
-  rm.addEventListener('change', applyMotion);
-  applyMotion();
+  /* ---- hero motion switch ---- */
+  const bgs = $$('video.bg'), mbtn = $('#motion');
+  const setMotion = on => {
+    bgs.forEach(v => { if (on) v.play().catch(() => {}); else v.pause(); });
+    root.classList.toggle('still', !on);
+    mbtn.setAttribute('aria-pressed', String(!on));
+    mbtn.setAttribute('aria-label', on ? 'Pause background videos' : 'Play background videos');
+  };
+  mbtn.addEventListener('click', () => setMotion(root.classList.contains('still')));
+  if (rm.matches) setMotion(false);
 
-}
+  /* ---- pointer spotlight on tiles ---- */
+  addEventListener('pointermove', e => {
+    const t = e.target.closest ? e.target.closest('.glow') : null;
+    if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  /* ---- copy buttons ---- */
+  $$('button.copy').forEach(b => b.addEventListener('click', async () => {
+    const code = b.closest('.code').querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(code); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  }));
+
+  /* ---- IK convergence chart (data from my /ik/solve_robot) ---- */
+  {
+    const ik = {
+      jt:[0.191,0.175,0.161,0.148,0.137,0.127,0.118,0.109,0.102,0.0948,0.0883,0.0824,0.0769,0.0717,0.067,0.0625,0.0584,0.0546,0.051,0.0477,0.0446,0.0417,0.039,0.0365,0.0342,0.0321,0.0301,0.0282,0.0265,0.0249,0.0234,0.0221,0.0208,0.0196,0.0185,0.0175,0.0165,0.0156,0.0148,0.014,0.0133,0.0127,0.0121,0.0115,0.011,0.0105,0.01,0.00958,0.00918,0.00881,0.00847,0.00814,0.00784,0.00755,0.00728,0.00703,0.00679,0.00657,0.00636,0.00616,0.00597],
+      pinv:[0.191,0.104,0.0532,0.0265,0.0131,0.00654,0.00326,0.00163,0.000815,0.000407,0.000204,0.000102,5.09e-05,2.54e-05,1.27e-05,6.36e-06,3.18e-06,1.59e-06,7.95e-07,3.98e-07,1.99e-07,9.94e-08,4.97e-08,2.48e-08,1.24e-08,6.21e-09,3.11e-09,1.55e-09,7.76e-10],
+      dls:[0.191,0.106,0.0564,0.0294,0.0153,0.00797,0.00418,0.00219,0.00116,0.000609,0.000322,0.000171,9.05e-05,4.81e-05,2.56e-05,1.37e-05,7.32e-06,3.92e-06,2.11e-06,1.13e-06,6.11e-07,3.3e-07,1.79e-07,9.69e-08,5.26e-08,2.86e-08,1.56e-08,8.51e-09,4.65e-09,2.54e-09,1.39e-09,7.62e-10]
+    };
+    const svg = $('#ik-chart'), NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
+    let progress = rm.matches || !hasIO ? 1 : 0, clip = null, span = 0;
+    const draw = () => {
+      const W = svg.clientWidth, H = svg.clientHeight;
+      if (!W) return;
+      svg.replaceChildren();
+      const m = { l: 56, r: 12, t: 8, b: 40 };
+      const x = i => m.l + (W - m.l - m.r) * i / 60;
+      const y = v => m.t + (H - m.t - m.b) * -Math.log10(Math.max(v, 1e-10)) / 10;
+      for (const [v, label] of [[1e-1, '10 cm'], [1e-2, '1 cm'], [1e-3, '1 mm'], [1e-5, '10 µm'], [1e-7, '0.1 µm'], [1e-9, '1 nm']]) {
+        svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 1e-3 ? 'rgba(255,255,255,.55)' : '#18213f', 'stroke-width': 1, 'stroke-dasharray': v === 1e-3 ? '4 5' : '' }));
+        svg.append(el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, label));
+      }
+      for (const i of [0, 10, 20, 30, 40, 50, 60]) svg.append(el('text', { x: x(i), y: H - 20, 'text-anchor': 'middle' }, String(i)));
+      svg.append(el('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle' }, 'iterations'));
+      const defs = el('defs', {}), cp = el('clipPath', { id: 'ik-clip' });
+      span = W - m.l + 8;
+      clip = el('rect', { x: m.l - 6, y: 0, width: span * progress, height: H });
+      cp.append(clip); defs.append(cp); svg.append(defs);
+      const g = el('g', { 'clip-path': 'url(#ik-clip)' });
+      for (const s of [{ d: ik.jt, c: '#ff6a55', dash: '' }, { d: ik.pinv, c: '#5ee6ff', dash: '' }, { d: ik.dls, c: '#4d7cff', dash: '6 4' }]) {
+        g.append(el('polyline', { points: s.d.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '), fill: 'none', stroke: s.c, 'stroke-width': 2.6, 'stroke-dasharray': s.dash, 'stroke-linejoin': 'round', style: `filter:drop-shadow(0 0 6px ${s.c})` }));
+        g.append(el('circle', { cx: x(s.d.length - 1), cy: y(s.d[s.d.length - 1]), r: 4, fill: s.c }));
+      }
+      svg.append(g);
+    };
+    new ResizeObserver(draw).observe(svg);
+    if (progress < 1) {
+      const co = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        co.disconnect();
+        const t0 = performance.now();
+        const tick = t => {
+          progress = Math.min(1, (t - t0) / 1800);
+          if (clip) clip.setAttribute('width', span * (1 - Math.pow(1 - progress, 2)));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }), { threshold: 0.45 });
+      co.observe(svg);
+    }
+  }
+
+  /* ---- live inverse kinematics: a planar 4-joint arm, damped least squares ---- */
+  {
+    const cv = $('#ik-canvas'), ctx = cv.getContext('2d');
+    const errEl = $('#ik-err'), modeEl = $('#ik-mode');
+    const N = 4, FRAC = [0.31, 0.27, 0.23, 0.19];           // link lengths as fractions of the reach
+    const LIMIT = [[0.1, Math.PI - 0.1], [-2.5, 2.5], [-2.5, 2.5], [-2.2, 2.2]];
+    const ALPHA = 0.5, MAX_STEP = 0.16, ARM_MM = 500;         // the arm is drawn as 0.5 m long
+    let W = 0, H = 0, R = 1, base = { x: 0, y: 0 }, L = [];
+    let q = [2.05, -0.95, -0.8, -0.45];
+    let target = null, pointer = null, pointerAt = -1e9, s = 0, trail = [];
+    let onScreen = false, raf = 0, last = 0, hudAt = 0, errMm = 0;
+
+    const starPoint = u => {                                    // a point on a five-pointed star outline
+      const cx = base.x, cy = base.y - 0.6 * R, ro = 0.27 * R, ri = ro * 0.4;
+      const corner = k => { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? ri : ro; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+      const t = (u % 1) * 10, i = Math.floor(t), f = t - i, a = corner(i), b = corner((i + 1) % 10);
+      return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f };
+    };
+    const fk = () => {                                          // forward kinematics: every joint position
+      let th = 0, x = base.x, y = base.y;
+      const P = [{ x, y, th: 0 }];
+      for (let i = 0; i < N; i++) { th += q[i]; x += L[i] * Math.cos(th); y -= L[i] * Math.sin(th); P.push({ x, y, th }); }
+      return P;
+    };
+    const step = () => {                                        // dq = alpha * J^T (J J^T + lambda^2 I)^-1 e
+      const P = fk(), ex = target.x - P[N].x, ey = P[N].y - target.y, lam = 0.1 * R;
+      const Jx = [], Jy = [];
+      let sx = 0, sy = 0;
+      for (let i = N - 1; i >= 0; i--) { sx -= L[i] * Math.sin(P[i + 1].th); sy += L[i] * Math.cos(P[i + 1].th); Jx[i] = sx; Jy[i] = sy; }
+      let a = lam * lam, b = 0, d = lam * lam;
+      for (let j = 0; j < N; j++) { a += Jx[j] * Jx[j]; b += Jx[j] * Jy[j]; d += Jy[j] * Jy[j]; }
+      const det = a * d - b * b, yx = (d * ex - b * ey) / det, yy = (a * ey - b * ex) / det;
+      for (let j = 0; j < N; j++) {
+        const dq = Math.max(-MAX_STEP, Math.min(MAX_STEP, ALPHA * (Jx[j] * yx + Jy[j] * yy)));
+        q[j] = Math.max(LIMIT[j][0], Math.min(LIMIT[j][1], q[j] + dq));
+      }
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // reach and table
+      ctx.setLineDash([3, 9]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(143,156,198,.4)';
+      ctx.beginPath(); ctx.arc(base.x, base.y, R, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(143,156,198,.5)'; ctx.beginPath(); ctx.moveTo(0, base.y + 13.5); ctx.lineTo(W, base.y + 13.5); ctx.stroke();
+      // what the gripper has drawn
+      for (let i = 1; i < trail.length; i++) {
+        ctx.strokeStyle = `rgba(94,230,255,${(0.9 * i / trail.length).toFixed(3)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
+      }
+      // target
+      const far = errMm > 6;
+      ctx.strokeStyle = far ? '#ff6a55' : '#f3f6ff'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(target.x, target.y, 11, 0, 2 * Math.PI); ctx.stroke();
+      ctx.beginPath();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(target.x + dx * 6, target.y + dy * 6); ctx.lineTo(target.x + dx * 17, target.y + dy * 17); }
+      ctx.stroke();
+      // arm
+      const P = fk();
+      ctx.fillStyle = '#1b2b63'; ctx.strokeStyle = '#4d7cff'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(base.x - 38, base.y - 2, 76, 15, 5); ctx.fill(); ctx.stroke();
+      ctx.shadowColor = 'rgba(77,124,255,.9)'; ctx.shadowBlur = 22;
+      for (let i = 0; i < N; i++) {
+        ctx.strokeStyle = '#4d7cff'; ctx.lineWidth = 15 - i * 2.6;
+        ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[i + 1].x, P[i + 1].y); ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      for (let i = 0; i < N; i++) {
+        ctx.strokeStyle = 'rgba(214,226,255,.85)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[i + 1].x, P[i + 1].y); ctx.stroke();
+      }
+      for (let i = 0; i < N; i++) {
+        ctx.fillStyle = '#04060c'; ctx.strokeStyle = '#f3f6ff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(P[i].x, P[i].y, 9.5 - i * 1.4, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      }
+      // gripper
+      const e = P[N];
+      ctx.strokeStyle = '#5ee6ff'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (const o of [0.55, -0.55]) { ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + 15 * Math.cos(e.th + o), e.y - 15 * Math.sin(e.th + o)); }
+      ctx.stroke();
+      ctx.fillStyle = '#5ee6ff'; ctx.beginPath(); ctx.arc(e.x, e.y, 4, 0, 2 * Math.PI); ctx.fill();
+    };
+    const frame = t => {
+      raf = 0;
+      if (!onScreen || !R) return;
+      const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
+      last = t;
+      const following = pointer && (pointer.inside || t - pointerAt < 1500);
+      if (!following && !rm.matches) s = (s + dt / 11) % 1;
+      const want = following ? pointer : starPoint(s);
+      const dx = want.x - target.x, dy = want.y - target.y;
+      const k = following || Math.hypot(dx, dy) < 4 ? 1 : 0.1;
+      target.x += dx * k; target.y += dy * k;
+      for (let i = 0; i < 3; i++) step();
+      const e = fk()[N];
+      errMm = Math.hypot(target.x - e.x, target.y - e.y) * ARM_MM / R;
+      trail.push({ x: e.x, y: e.y });
+      if (trail.length > 640) trail.shift();
+      draw();
+      if (t - hudAt > 140) {
+        hudAt = t;
+        errEl.textContent = `error ${errMm < 100 ? errMm.toFixed(1) : Math.round(errMm)} mm`;
+        modeEl.textContent = following ? (errMm > 6 ? 'Out of reach' : 'Following you') : 'Auto · drawing a star';
+      }
+      if (!rm.matches || following || errMm > 0.05) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf && onScreen) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const resize = () => {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      if (!r.width) return;
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      R = Math.min(H * 0.84, W * 0.46);
+      base = { x: W / 2, y: H - 30 };
+      L = FRAC.map(f => f * R);
+      trail = [];
+      target = starPoint(s);
+      draw();
+      kick();
+    };
+    const point = e => {
+      const r = cv.getBoundingClientRect();
+      pointer = { x: e.clientX - r.left, y: e.clientY - r.top, inside: true };
+      pointerAt = performance.now();
+      kick();
+    };
+    cv.addEventListener('pointermove', point);
+    cv.addEventListener('pointerdown', point);
+    for (const ev of ['pointerleave', 'pointercancel']) cv.addEventListener(ev, () => { if (pointer) pointer.inside = false; pointerAt = performance.now(); kick(); });
+    new ResizeObserver(resize).observe(cv);
+    if (hasIO) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }, { threshold: 0.05 }).observe(cv);
+    else { onScreen = true; kick(); }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  }
+})();
 </script>
 </body>
 </html>

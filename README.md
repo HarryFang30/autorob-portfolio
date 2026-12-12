@@ -6,7 +6,7 @@ Open `index.html` in a browser (double-click it). The pages, videos and figures 
 
 ## Contents
 
-- `index.html`: the portfolio. Projects 1–4, the evidence section and the pitch.
+- `index.html`: the portfolio. Projects 1–4, the architecture, the evidence section and the pitch. Each project shows its videos and three key numbers; "How it works" opens the details and a code excerpt. The arm in the Project 4 section is a live JavaScript demo of the same inverse-kinematics method.
 - `pitch.html`: the pitch slides. ← and → move between slides, N shows the speaker script, F toggles full screen and H hides the help line.
 - `media/`: H.264 MP4 videos with JPEG posters and one figure.
 
