@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchhand pitch slides</title>
+<meta name="claude:search" content="Six full-screen pitch slides for Benchhand, a robot arm a small lab can set up and teach in an afternoon: the opportunity, what already works, the planned result and how return is measured. Arrow keys move between slides; N shows the speaker script. Cobalt and white presentation style with photos of a real robot arm and mobile robot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231240e0%27/%3E%3Cpath d=%27M8 25h16M12 25v-9l8-6 5 3%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--cobalt:#1240e0;--deep:#0a0d18;--ink:#f4f6ff;--soft:#c9d3ff;--coral:#ff7a63}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0;background:var(--deep);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.stage{height:100%;display:grid;place-items:center}
+.deck{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden}
+.slide{position:absolute;inset:0;padding:6cqw 7cqw;display:grid;align-content:center;opacity:0;visibility:hidden;transition:opacity .35s}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.slide.on{opacity:1;visibility:visible}
+.blue{background:var(--cobalt)}
+.dark{background:var(--deep)}
+h1,h2{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-weight:600;margin:0;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:7.4cqw}
+h2{font-size:4.6cqw;max-width:30ch}
+p,li{font-size:2.15cqw;line-height:1.45;color:var(--soft);margin:0 0 1.2cqw}
+ul{margin:2cqw 0 0;padding-left:2.4cqw}
+.lead{font-size:2.8cqw;color:var(--ink);max-width:38ch;margin-top:2cqw}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:4cqw;align-items:center}
+.split img{width:100%;border-radius:1.2cqw;display:block}
+.split>img{width:auto;max-width:100%;max-height:42cqw;justify-self:center}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.pics img{width:100%;height:24cqw;object-fit:cover;border-radius:1cqw}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:3cqw}
+.step{border:.18cqw solid rgba(255,255,255,.35);border-radius:1.2cqw;padding:2.2cqw}
+.step b{display:block;font-family:"Space Grotesk","Inter",sans-serif;font-size:3.2cqw;color:var(--ink);margin-bottom:.8cqw}
+.step p{font-size:1.9cqw;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:2cqw 4cqw;margin-top:3cqw}
+.metric b{display:block;font-family:"Space Grotesk","Inter",sans-serif;font-size:2.9cqw;color:var(--ink)}
+.metric p{font-size:1.95cqw;margin:.5cqw 0 0}
+.name{position:absolute;left:7cqw;bottom:4.5cqw;font-size:1.8cqw;color:var(--soft)}
+.big{font-family:"Space Grotesk","Inter",sans-serif;font-size:5.2cqw;line-height:1.1;color:var(--ink);max-width:24ch}
+.num{position:absolute;right:3cqw;bottom:2.6cqw;font-size:1.4cqw;color:var(--soft)}
+.notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(6,9,20,.94);border-top:2px solid var(--cobalt);padding:16px max(5vw,16px);font-size:18px;line-height:1.5;color:#fff}
+.notes small{display:block;color:var(--soft);font-size:14px;margin-bottom:6px}
+.help{position:fixed;top:10px;right:12px;font-size:13px;color:var(--soft);background:rgba(6,9,20,.7);padding:6px 10px;border-radius:6px}
+.nav{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.nav button{background:transparent;border:0;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <section class="slide blue on" data-note="Hi, I'm Harry Fang. This is Benchhand: robot arms that a small lab can set up and teach in an afternoon.">
+      <div class="split">
+        <div>
+          <h1>Benchhand</h1>
+          <p class="lead">Robot arms that a small lab can set up and teach in an afternoon.</p>
+        </div>
+        <img src="media/hero_arm.jpg" alt="An RX200 robot arm raised above a lab bench">
+      </div>
+      <p class="name">Harry Fang · EECS 367 AutoRob portfolio pitch</p>
+    </section>
+
+    <section class="slide dark" data-note="Walk into a small lab, a classroom or a workshop and you will see people repeating the same motions all day: moving samples, loading fixtures, sorting parts. Capable desktop robot arms already exist. What stops small teams is everything before the first useful move: a Linux machine, ROS, vendor packages, calibration and safety tuning. That takes a specialist most small teams do not have.">
+      <div>
+        <h2>The arm is ready. The setup is not.</h2>
+        <ul>
+          <li>Small labs, classrooms and workshops repeat the same bench motions all day.</li>
+          <li>Capable desktop arms already exist.</li>
+          <li>Before the first useful move: a Linux machine, ROS, vendor packages, calibration, safety tuning.</li>
+          <li>That takes a specialist most small teams do not have.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide dark" data-note="This semester I removed that barrier for one arm. The RX200 usually runs on ROS 2. I drive it from a laptop with one USB cable and one web page, using kinematics I wrote from scratch, with safety on by default: joint limits, speed caps, stall stops, and every path checked in simulation before it touches hardware.">
+      <div class="split">
+        <div>
+          <h2>Already working: one USB cable, one web page</h2>
+          <ul>
+            <li>No ROS: a laptop drives the RX200 directly.</li>
+            <li>Kinematics I wrote from scratch.</li>
+            <li>Safety on by default: limits, speed caps, stall stops.</li>
+            <li>Every path checked in simulation before hardware.</li>
+          </ul>
+        </div>
+        <div class="pics">
+          <img src="media/p3_rx200.jpg" alt="The RX200 arm on a lab bench">
+          <img src="media/p3_wave_sim.jpg" alt="The same arm simulated in a 3D viewer">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide blue" data-note="Benchhand turns that into a product: an arm and a laptop app. You teach a task by guiding the arm by hand, or by clicking where it should reach, and inverse kinematics does the rest. The app checks the path in simulation, then replays it safely. Next, the same software runs on a mobile base, so one robot can serve several benches.">
+      <div>
+        <h2>Planned result: teach it, check it, run it</h2>
+        <div class="steps">
+          <div class="step"><b>Teach</b><p>Guide the arm by hand, or click where it should reach and let inverse kinematics find the joints.</p></div>
+          <div class="step"><b>Check</b><p>Every motion is simulated first: joint limits, table clearance, speed.</p></div>
+          <div class="step"><b>Run</b><p>Replay the task with stall stops and an emergency stop always on.</p></div>
+        </div>
+        <p style="margin-top:3cqw">Next: the same software on a mobile base, so one robot serves several benches.</p>
+      </div>
+    </section>
+
+    <section class="slide dark" data-note="We will measure the return in four ways. Time to first task: someone who is not a roboticist should be productive in under an hour. Hours saved per arm per week, and how many months until the arm pays for itself. Trust: safety stops and failures per hundred hours, published openly. And access: how many labs and classrooms use a robot for the first time.">
+      <div>
+        <h2>How we measure the return</h2>
+        <div class="metrics">
+          <div class="metric"><b>Time to first task</b><p>Target: under one hour for someone who is not a roboticist.</p></div>
+          <div class="metric"><b>Hours saved</b><p>Per arm per week, and months until the arm pays for itself.</p></div>
+          <div class="metric"><b>Trust</b><p>Safety stops and failures per 100 hours, published openly.</p></div>
+          <div class="metric"><b>Access</b><p>Labs and classrooms using a robot for the first time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide blue" data-note="Robots should not need a robotics specialist to be useful. Benchhand puts a capable, safe arm within reach of every small lab. Thank you.">
+      <div style="align-self:center">
+        <p class="big">A capable, safe robot arm within reach of every small lab.</p>
+        <p class="lead" style="margin-top:3cqw">Thank you. · Harry Fang</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+<div class="nav" aria-hidden="false">
+  <button type="button" id="prev" aria-label="Previous slide"></button>
+  <button type="button" id="next" aria-label="Next slide"></button>
+</div>
+<p class="help" id="help">← → to move · N script · F full screen · H hide this</p>
+<div class="notes" id="notes" hidden><small id="notes-head"></small><span id="notes-text"></span></div>
+<script>
+{
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = document.getElementById('notes');
+  let i = 0;
+  const show = k => {
+    i = Math.max(0, Math.min(slides.length - 1, k));
+    slides.forEach((s, j) => s.classList.toggle('on', j === i));
+    document.getElementById('notes-head').textContent = `Slide ${i + 1} of ${slides.length} · script`;
+    document.getElementById('notes-text').textContent = slides[i].dataset.note || '';
+    history.replaceState(null, '', '#' + (i + 1));
+  };
+  document.getElementById('prev').addEventListener('click', () => show(i - 1));
+  document.getElementById('next').addEventListener('click', () => show(i + 1));
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'n' || e.key === 'N') notes.hidden = !notes.hidden;
+    else if (e.key === 'h' || e.key === 'H') document.getElementById('help').hidden = !document.getElementById('help').hidden;
+    else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+  });
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+}
+</script>
+</body>
+</html>
